@@ -1,37 +1,37 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import ServiceBookingForm from '@/components/ServiceBookingForm.vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { t, tm } = useI18n()
 
-const services = ref([
+const services = computed(() => [
   {
     id: 1,
-    name: 'Basic Oil Change',
-    description: 'Standard oil change with conventional oil and new filter',
+    name: t('services.items.basic.name'),
+    description: t('services.items.basic.desc'),
     duration: '30 minutes',
     price: 39.99,
     icon: '🛢️',
-    features: ['Oil drain & refill', 'New oil filter', 'Fluid level check']
+    features: tm('services.items.basic.features')
   },
   {
     id: 2,
-    name: 'Synthetic Oil Change',
-    description: 'Premium synthetic oil change for better engine protection',
+    name: t('services.items.synthetic.name'),
+    description: t('services.items.synthetic.desc'),
     duration: '30 minutes',
     price: 69.99,
     icon: '⚡',
-    features: ['Synthetic oil', 'Premium filter', 'Fluid level check', 'Tire pressure check']
+    features: tm('services.items.synthetic.features')
   },
   {
     id: 3,
-    name: 'Full Service Package',
-    description: 'Comprehensive maintenance including oil change and inspection',
+    name: t('services.items.full.name'),
+    description: t('services.items.full.desc'),
     duration: '90 minutes',
     price: 129.99,
     icon: '🔧',
-    features: ['Synthetic oil change', 'Multi-point inspection', 'Brake check', 'Battery test', 'Tire rotation']
+    features: tm('services.items.full.features')
   }
 ])
 

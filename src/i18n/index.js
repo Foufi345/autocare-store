@@ -103,7 +103,12 @@ const messages = {
                   phone: 'Phone',
                   email: 'Email',
                   proTip: 'Pro Tip:',
-                  tipText: 'Book your appointment online to skip the wait and get priority service!'
+                  tipText: 'Book your appointment online to skip the wait and get priority service!',
+                  items: {
+                        basic: { name: 'Basic Oil Change', desc: 'Standard oil change with conventional oil and new filter', features: ['Oil drain & refill', 'New oil filter', 'Fluid level check'] },
+                        synthetic: { name: 'Synthetic Oil Change', desc: 'Premium synthetic oil change for better engine protection', features: ['Synthetic oil', 'Premium filter', 'Fluid level check', 'Tire pressure check'] },
+                        full: { name: 'Full Service Package', desc: 'Comprehensive maintenance including oil change and inspection', features: ['Synthetic oil change', 'Multi-point inspection', 'Brake check', 'Battery test', 'Tire rotation'] }
+                  }
             },
             booking: {
                   title: 'Book Your',
@@ -195,7 +200,28 @@ const messages = {
                   teamTitle: 'Team',
                   teamSubtitle: 'The people who make it all happen',
                   ready: 'Ready to Experience the Yacine Autox Difference?',
-                  readySubtitle: 'Join thousands of satisfied customers who trust us with their vehicles'
+                  readySubtitle: 'Join thousands of satisfied customers who trust us with their vehicles',
+                  storyText: {
+                        p1: 'Founded in 2013, Yacine Autox started as a small garage with a big dream: to provide car enthusiasts and everyday drivers with access to premium automotive products and expert service they can trust.',
+                        p2: "Over the years, we've grown from a single-bay shop to a comprehensive automotive destination, serving thousands of satisfied customers. Our commitment to quality, fair pricing, and exceptional customer service has made us a trusted name in the community.",
+                        p3: 'Today, we offer an extensive range of accessories and professional maintenance services, all backed by our dedication to automotive excellence.'
+                  },
+                  missionText: {
+                        intro: "We believe that every vehicle deserves the best care, and every driver deserves transparency and honesty. That's why we:",
+                        list: ['Source only the highest quality parts and accessories', 'Provide transparent, upfront pricing with no hidden fees', 'Employ certified technicians who love what they do', 'Build lasting relationships with our customers']
+                  },
+                  valuesList: {
+                        quality: { title: 'Quality First', desc: 'We never compromise on the quality of our products and services' },
+                        customer: { title: 'Customer Focus', desc: 'Your satisfaction is our top priority' },
+                        fair: { title: 'Fair Pricing', desc: 'Competitive prices without hidden fees' },
+                        expert: { title: 'Expert Team', desc: 'Certified professionals with years of experience' }
+                  },
+                  roles: {
+                        founder: 'Founder & CEO',
+                        mechanic: 'Head Mechanic',
+                        service: 'Customer Service',
+                        parts: 'Parts Specialist'
+                  }
             },
             contact: {
                   title: 'Get In',
@@ -338,7 +364,12 @@ const messages = {
                   phone: 'Téléphone',
                   email: 'Email',
                   proTip: 'Conseil Pro:',
-                  tipText: 'Réservez votre rendez-vous en ligne pour éviter l\'attente et obtenir un service prioritaire!'
+                  tipText: 'Réservez votre rendez-vous en ligne pour éviter l\'attente et obtenir un service prioritaire!',
+                  items: {
+                        basic: { name: 'Vidange Standard', desc: 'Vidange standard avec huile conventionnelle et nouveau filtre', features: ['Vidange et remplissage', 'Nouveau filtre à huile', 'Vérification des niveaux'] },
+                        synthetic: { name: 'Vidange Synthétique', desc: 'Vidange synthétique premium pour une meilleure protection moteur', features: ['Huile synthétique', 'Filtre premium', 'Vérification des niveaux', 'Pression des pneus'] },
+                        full: { name: 'Forfait Intégral', desc: 'Entretien complet incluant vidange et inspection', features: ['Vidange synthétique', 'Inspection multi-points', 'Vérification freins', 'Test batterie', 'Rotation pneus'] }
+                  }
             },
             booking: {
                   title: 'Réservez Votre',
@@ -430,7 +461,28 @@ const messages = {
                   teamTitle: 'Équipe',
                   teamSubtitle: 'Les personnes qui font tout fonctionner',
                   ready: 'Prêt à Découvrir la Différence Yacine Autox?',
-                  readySubtitle: 'Rejoignez des milliers de clients satisfaits qui nous font confiance'
+                  readySubtitle: 'Rejoignez des milliers de clients satisfaits qui nous font confiance',
+                  storyText: {
+                        p1: "Fondée en 2013, Yacine Autox a commencé comme un petit garage avec un grand rêve : fournir aux passionnés d'automobile et aux conducteurs quotidiens un accès à des produits automobiles haut de gamme et un service expert de confiance.",
+                        p2: "Au fil des ans, nous sommes passés d'un atelier à une seule baie à une destination automobile complète, servant des milliers de clients satisfaits. Notre engagement envers la qualité, les prix justes et un service client exceptionnel a fait de nous un nom de confiance.",
+                        p3: "Aujourd'hui, nous proposons une vaste gamme d'accessoires et de services d'entretien professionnels, tous soutenus par notre dévouement à l'excellence automobile."
+                  },
+                  missionText: {
+                        intro: "Nous croyons que chaque véhicule mérite les meilleurs soins et que chaque conducteur mérite transparence et honnêteté. C'est pourquoi nous :",
+                        list: ['Ne sourçons que des pièces de la plus haute qualité', 'Fournissons des prix transparents sans frais cachés', 'Employons des techniciens certifiés passionnés', 'Construisons des relations durables avec nos clients']
+                  },
+                  valuesList: {
+                        quality: { title: 'Qualité d\'abord', desc: 'Nous ne faisons jamais de compromis sur la qualité de nos produits et services' },
+                        customer: { title: 'Focus Client', desc: 'Votre satisfaction est notre priorité absolue' },
+                        fair: { title: 'Prix Justes', desc: 'Prix compétitifs sans frais cachés' },
+                        expert: { title: 'Équipe Experte', desc: 'Professionnels certifiés avec des années d\'expérience' }
+                  },
+                  roles: {
+                        founder: 'Fondateur & PDG',
+                        mechanic: 'Chef Mécanicien',
+                        service: 'Service Client',
+                        parts: 'Spécialiste Pièces'
+                  }
             },
             contact: {
                   title: 'Contactez',
@@ -573,7 +625,12 @@ const messages = {
                   phone: 'الهاتف',
                   email: 'البريد الإلكتروني',
                   proTip: 'نصيحة احترافية:',
-                  tipText: 'احجز موعدك عبر الإنترنت لتجنب الانتظار والحصول على خدمة ذات أولوية!'
+                  tipText: 'احجز موعدك عبر الإنترنت لتجنب الانتظار والحصول على خدمة ذات أولوية!',
+                  items: {
+                        basic: { name: 'تغيير زيت أساسي', desc: 'تغيير زيت قياسي بزيت تقليدي وفلتر جديد', features: ['تفريغ وإعادة تعبئة الزيت', 'فلتر زيت جديد', 'فحص مستويات السوائل'] },
+                        synthetic: { name: 'تغيير زيت تخليقي', desc: 'تغيير زيت تخليقي ممتاز لحماية أفضل للمحرك', features: ['زيت تخليقي', 'فلتر ممتاز', 'فحص مستويات السوائل', 'فحص ضغط الإطارات'] },
+                        full: { name: 'باقة الخدمة الكاملة', desc: 'صيانة شاملة تشمل تغيير الزيت والفحص', features: ['تغيير زيت تخليقي', 'فحص متعدد النقاط', 'فحص الفرامل', 'اختبار البطارية', 'تدوير الإطارات'] }
+                  }
             },
             booking: {
                   title: 'احجز',
@@ -665,7 +722,28 @@ const messages = {
                   teamTitle: 'فريقنا',
                   teamSubtitle: 'الأشخاص الذين يجعلون كل شيء يحدث',
                   ready: 'جاهز لتجربة فرق ياسين أوتوكس؟',
-                  readySubtitle: 'انضم إلى آلاف العملاء الراضين الذين يثقون بنا مع سياراتهم'
+                  readySubtitle: 'انضم إلى آلاف العملاء الراضين الذين يثقون بنا مع سياراتهم',
+                  storyText: {
+                        p1: 'تأسست ياسين أوتوكس في عام 2013 كمرآب صغير بحلم كبير: توفير منتجات سيارات مميزة وخدمة خبراء يمكن الوثوق بها لعشاق السيارات والسائقين.',
+                        p2: 'على مر السنين، نمونا من ورشة صغيرة إلى وجهة شاملة للسيارات، نخدم آلاف العملاء الراضين. التزامنا بالجودة، والأسعار العادلة، وخدمة العملاء الاستثنائية جعل منا اسماً موثوقاً.',
+                        p3: 'اليوم، نقدم مجموعة واسعة من الإكسسوارات وخدمات الصيانة الاحترافية، مدعومة بتفانينا في التميز في مجال السيارات.'
+                  },
+                  missionText: {
+                        intro: 'نؤمن بأن كل مركبة تستحق أفضل رعاية، وأن كل سائق يستحق الشفافية والصدق. لهذا السبب نحن:',
+                        list: ['نورد فقط قطع الغيار عالية الجودة', 'نقدم أسعاراً شفافة دون رسوم خفية', 'نوظف فنيين معتمدين يحبون عملهم', 'نبني علاقات دائمة مع عملائنا']
+                  },
+                  valuesList: {
+                        quality: { title: 'الجودة أولاً', desc: 'لا نساوم أبداً على جودة منتجاتنا وخدماتنا' },
+                        customer: { title: 'التركيز على العميل', desc: 'رضاكم هو أولويتنا القصوى' },
+                        fair: { title: 'أسعار عادلة', desc: 'أسعار تنافسية دون رسوم خفية' },
+                        expert: { title: 'فريق خبير', desc: 'محترفون معتمدون ذوو سنوات من الخبرة' }
+                  },
+                  roles: {
+                        founder: 'مؤسس ومدير تنفيذي',
+                        mechanic: 'كبير الميكانيكيين',
+                        service: 'خدمة العملاء',
+                        parts: 'أخصائي قطع الغيار'
+                  }
             },
             contact: {
                   title: 'تواصل',
