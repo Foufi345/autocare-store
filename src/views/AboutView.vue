@@ -6,8 +6,8 @@ const { t, tm } = useI18n()
 
 const team = computed(() => [
   { name: 'Yacine', role: t('about.roles.founder'), icon: '👨‍💼' },
-  { name: 'Ali', role: t('about.roles.mechanic'), icon: '🔧' },
-  { name: 'Sara', role: t('about.roles.service'), icon: '💁‍♀️' },
+  { name: 'Sidahmed', role: t('about.roles.mechanic'), icon: '👨‍🔧' },
+  { name: 'Mehdi', role: t('about.roles.service'), icon: '👤' },
   { name: 'Ahmed', role: t('about.roles.parts'), icon: '📦' }
 ])
 
