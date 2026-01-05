@@ -1,0 +1,293 @@
+<script setup>
+import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+const props = defineProps({
+  selectedService: {
+    type: Object,
+    default: null
+  }
+})
+
+const formData = ref({
+  service: '',
+  name: '',
+  phone: '',
+  date: '',
+  time: '',
+  carMake: '',
+  carModel: '',
+  carYear: '',
+  licensePlate: '',
+  notes: ''
+})
+
+const loading = ref(false)
+const submitted = ref(false)
+
+watch(() => props.selectedService, (newService) => {
+  if (newService) {
+    formData.value.service = newService.name
+  }
+}, { immediate: true })
+
+const timeSlots = [
+  '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM',
+  '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM',
+  '04:00 PM', '05:00 PM'
+]
+
+const currentYear = new Date().getFullYear()
+const years = Array.from({ length: 30 }, (_, i) => currentYear - i)
+
+const spamCheck = ref('') // Honeypot
+const formLoadTime = Date.now()
+
+const allowOnlyLetters = (e) => {
+  const char = String.fromCharCode(e.keyCode);
+  if (/^[A-Za-z\s]+$/.test(char)) return true;
+  else e.preventDefault();
+}
+
+const allowOnlyNumbers = (e) => {
+  const char = String.fromCharCode(e.keyCode);
+  if (/^[0-9]+$/.test(char)) return true;
+  else e.preventDefault();
+}
+
+const submitBooking = async () => {
+  // 1. Honeypot check
+  if (spamCheck.value) {
+    console.log("Spam detected: Honeypot filled")
+    return
+  }
+
+  // 2. Minimum time check (e.g. 2 seconds)
+  const timeElapsed = Date.now() - formLoadTime
+  if (timeElapsed < 2000) {
+    console.log("Spam detected: Form submitted too quickly")
+    return
+  }
+
+  loading.value = true
+
+  const bookingData = {
+    booking_id: `BK-${Math.floor(Math.random() * 100000)}`,
+    submission_date: new Date().toLocaleString(),
+    service: formData.value.service,
+    name: formData.value.name,
+    phone: "'" + formData.value.phone,
+    preferred_date: formData.value.date,
+    preferred_time: formData.value.time,
+    car_make: formData.value.carMake,
+    car_model: formData.value.carModel,
+    car_year: formData.value.carYear,
+    license_plate: formData.value.licensePlate,
+    notes: formData.value.notes
+  }
+
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-ReS7ZNzY92S5AkQGk8aEqmUqDllYnwZq79k2dPA_jNoPy4EqMHCMRySwQsd5n_rT/exec'
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(bookingData)
+  })
+    .then(() => {
+      loading.value = false
+      submitted.value = true
+
+      setTimeout(() => {
+        submitted.value = false
+        resetForm()
+      }, 5000)
+    })
+    .catch(error => {
+      console.error('Error submitting booking:', error)
+      loading.value = false
+      alert('There was an error submitting your booking. Please try again.')
+    })
+}
+
+const resetForm = () => {
+  formData.value = {
+    service: props.selectedService?.name || '',
+    name: '',
+    phone: '',
+    date: '',
+    time: '',
+    carMake: '',
+    carModel: '',
+    carYear: '',
+    licensePlate: '',
+    notes: ''
+  }
+}
+
+const getMinDate = () => {
+  const today = new Date()
+  return today.toISOString().split('T')[0]
+}
+</script>
+
+<template>
+  <div class="bg-gray-50 dark:bg-dark-lighter border border-gray-200 dark:border-secondary-800 rounded-lg p-8">
+    <h2 class="text-3xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-2 text-center">
+      {{ t('booking.title') }} <span class="text-primary">{{ t('booking.appointment') }}</span>
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 text-center mb-8">{{ t('booking.subtitle') }}</p>
+
+    <!-- Success Message -->
+    <transition enter-active-class="transition-all duration-500 ease-out" enter-from-class="opacity-0 scale-95"
+      enter-to-class="opacity-100 scale-100">
+      <div v-if="submitted" class="mb-8 p-6 bg-green-500/10 border border-green-500/30 rounded-lg text-center">
+        <div class="text-5xl mb-3">✅</div>
+        <h3 class="text-2xl font-bold text-green-500 mb-2">{{ t('booking.confirmed') }}</h3>
+        <p class="text-gray-700 dark:text-gray-300">{{ t('booking.confirmedMsg') }}</p>
+      </div>
+    </transition>
+
+    <form @submit.prevent="submitBooking" v-if="!submitted" class="space-y-6">
+      <!-- Service Selection -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          {{ t('booking.service') }} <span class="text-red-500">*</span>
+        </label>
+        <select v-model="formData.service" required class="input-field">
+          <option value="">{{ t('booking.selectService') }}</option>
+          <option value="Basic Oil Change">Basic Oil Change - 39.99 DA</option>
+          <option value="Synthetic Oil Change">Synthetic Oil Change - 69.99 DA</option>
+          <option value="Full Service Package">Full Service Package - 129.99 DA</option>
+        </select>
+      </div>
+
+      <!-- Personal Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            {{ t('booking.name') }} <span class="text-red-500">*</span>
+          </label>
+          <input v-model="formData.name" type="text" required :placeholder="t('booking.namePlaceholder')"
+            class="input-field" maxlength="50" @keypress="allowOnlyLetters" @paste.prevent />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            {{ t('booking.phoneNumber') }} <span class="text-red-500">*</span>
+          </label>
+          <input v-model="formData.phone" type="tel" required :placeholder="t('booking.phonePlaceholder')"
+            class="input-field" maxlength="10" @keypress="allowOnlyNumbers" @paste.prevent />
+        </div>
+      </div>
+
+      <!-- Date & Time -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            {{ t('booking.date') }} <span class="text-red-500">*</span>
+          </label>
+          <input v-model="formData.date" type="date" required :min="getMinDate()" class="input-field" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            {{ t('booking.time') }} <span class="text-red-500">*</span>
+          </label>
+          <select v-model="formData.time" required class="input-field">
+            <option value="">{{ t('booking.selectTime') }}</option>
+            <option v-for="slot in timeSlots" :key="slot" :value="slot">
+              {{ slot }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vehicle Information -->
+      <div class="border-t border-gray-200 dark:border-secondary-800 pt-6">
+        <h3 class="text-xl font-heading font-semibold text-gray-900 dark:text-gray-100 mb-4">{{
+          t('booking.vehicleDetails') }}</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              {{ t('shop.make') }} <span class="text-red-500">*</span>
+            </label>
+            <input v-model="formData.carMake" type="text" required :placeholder="t('booking.makePlaceholder')"
+              class="input-field" maxlength="50" @paste.prevent />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              {{ t('booking.model') }} <span class="text-red-500">*</span>
+            </label>
+            <input v-model="formData.carModel" type="text" required :placeholder="t('booking.modelPlaceholder')"
+              class="input-field" maxlength="50" @paste.prevent />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              {{ t('booking.year') }} <span class="text-red-500">*</span>
+            </label>
+            <select v-model="formData.carYear" required class="input-field">
+              <option value="">{{ t('booking.selectYear') }}</option>
+              <option v-for="year in years" :key="year" :value="year">
+                {{ year }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            {{ t('booking.licensePlate') }}
+          </label>
+          <input v-model="formData.licensePlate" type="text" :placeholder="t('booking.platePlaceholder')"
+            class="input-field" maxlength="20" @paste.prevent />
+        </div>
+      </div>
+
+      <!-- Additional Notes -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          {{ t('booking.notes') }}
+        </label>
+        <textarea v-model="formData.notes" rows="4" :placeholder="t('booking.notesPlaceholder')"
+          class="input-field resize-none" maxlength="200" @paste.prevent></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-4">
+        <button type="submit" :disabled="loading"
+          class="btn-primary w-full text-lg py-4 disabled:opacity-50 disabled:cursor-not-allowed">
+          <span v-if="!loading" class="flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            {{ t('booking.confirm') }}
+          </span>
+          <span v-else class="flex items-center justify-center">
+            <svg class="animate-spin h-6 w-6 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+            </svg>
+            {{ t('booking.processing') }}
+          </span>
+        </button>
+      </div>
+      <!-- Honeypot Field -->
+      <div class="opacity-0 absolute top-0 left-0 h-0 w-0 overflow-hidden -z-10">
+        <label for="booking_url">Website URL</label>
+        <input type="text" id="booking_url" v-model="spamCheck" tabindex="-1" autocomplete="off">
+      </div>
+    </form>
+  </div>
+</template>
