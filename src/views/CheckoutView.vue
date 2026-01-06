@@ -265,7 +265,7 @@ const submitOrder = () => {
                                                       class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{
                                                             t('cart.name') }} <span class="text-red-500">*</span></label>
                                                 <input v-model="formData.fullName" type="text" required
-                                                      class="input-field w-full" placeholder="Yacine Omri"
+                                                      class="input-field w-full" placeholder="Fella Yahiaoui"
                                                       maxlength="50" @keypress="allowOnlyLetters" @paste.prevent />
                                           </div>
 
