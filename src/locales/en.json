@@ -1,0 +1,306 @@
+{
+  "whatsapp": {
+    "tooltip": "Need help? Chat with us 💬",
+    "greeting": "Hello! I need help with ",
+    "ariaLabel": "Chat with us on WhatsApp"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "services": "Services",
+    "about": "About Us",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "hero": {
+    "welcome": "Welcome to",
+    "subtitle": "Your one-stop destination for",
+    "accessories": "premium car accessories",
+    "and": "and",
+    "professionalServices": "professional automotive services",
+    "shopBtn": "Shop Accessories",
+    "bookBtn": "Book Service",
+    "stats": {
+      "products": "Products",
+      "clients": "Happy Clients",
+      "experience": "Years Experience",
+      "rating": "Rating"
+    }
+  },
+  "features": {
+    "title": "Why Choose",
+    "brandName": "Yacine Lubrifiants?",
+    "premium": {
+      "title": "Premium Accessories",
+      "desc": "High-quality parts and accessories for all vehicle makes and models"
+    },
+    "expert": {
+      "title": "Expert Service",
+      "desc": "Professional oil change and maintenance by certified technicians"
+    },
+    "fast": {
+      "title": "Fast & Reliable",
+      "desc": "Quick turnaround times without compromising on quality"
+    },
+    "prices": {
+      "title": "Best Prices",
+      "desc": "Competitive pricing on products and services"
+    }
+  },
+  "categories": {
+    "title": "Shop by",
+    "category": "Category",
+    "subtitle": "Find the perfect products and services for your vehicle",
+    "spareParts": "Spare Parts",
+    "batteries": "Batteries",
+    "oilChange": "Express Oil Change"
+  },
+  "cta": {
+    "ready": "Ready to Upgrade Your Ride?",
+    "subtitle": "Get started with our premium products or book your next service appointment today",
+    "browse": "Browse Products",
+    "schedule": "Schedule Service"
+  },
+  "shop": {
+    "title": "Shop",
+    "accessories": "Accessories",
+    "subtitle": "Premium car parts and accessories for all makes and models",
+    "search": "Search Products",
+    "searchPlaceholder": "Search by name...",
+    "category": "Category",
+    "make": "Make",
+    "sortBy": "Sort By",
+    "priceRange": "Price Range",
+    "resetFilters": "Reset Filters",
+    "showing": "Showing",
+    "products": "product(s)",
+    "noResults": "No Products Found",
+    "noResultsDesc": "Try adjusting your filters to find what you're looking for",
+    "add": "Add",
+    "all": "All"
+  },
+  "product": {
+    "keyFeatures": "Key Features",
+    "addToCart": "Add to Cart",
+    "make": "Make",
+    "id": "ID",
+    "notFound": "Product Not Found",
+    "returnToShop": "Return to Shop",
+    "reviews": "reviews"
+  },
+  "services": {
+    "title": "Automotive",
+    "services": "Services",
+    "subtitle": "Professional oil change and maintenance services",
+    "bookNow": "Book Now",
+    "duration": "Duration",
+    "price": "Price",
+    "location": "Our Location",
+    "hours": "Opening Hours",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "proTip": "Pro Tip:",
+    "tipText": "Book your appointment online to skip the wait and get priority service!",
+    "items": {
+      "basic": {
+        "name": "Basic Oil Change",
+        "desc": "Standard oil change with conventional oil and new filter",
+        "features": [
+          "Oil drain & refill",
+          "New oil filter",
+          "Fluid level check"
+        ]
+      },
+      "synthetic": {
+        "name": "Synthetic Oil Change",
+        "desc": "Premium synthetic oil change for better engine protection",
+        "features": [
+          "Synthetic oil",
+          "Premium filter",
+          "Fluid level check",
+          "Tire pressure check"
+        ]
+      },
+      "full": {
+        "name": "Full Service Package",
+        "desc": "Comprehensive maintenance including oil change and inspection",
+        "features": [
+          "Synthetic oil change",
+          "Multi-point inspection",
+          "Brake check",
+          "Battery test",
+          "Tire rotation"
+        ]
+      }
+    }
+  },
+  "booking": {
+    "title": "Book Your",
+    "appointment": "Appointment",
+    "subtitle": "Fill out the form below and we'll confirm your booking",
+    "confirmed": "Booking Confirmed!",
+    "confirmedMsg": "We'll send you a confirmation email shortly.",
+    "service": "Service Type",
+    "selectService": "Select a service",
+    "name": "Full Name",
+    "namePlaceholder": "John Doe",
+    "emailPlaceholder": "john{'@'}example.com",
+    "phoneNumber": "Phone Number",
+    "phonePlaceholder": "0791692130",
+    "date": "Preferred Date",
+    "time": "Preferred Time",
+    "selectTime": "Select time",
+    "vehicleDetails": "Vehicle Details",
+    "makePlaceholder": "Toyota",
+    "model": "Model",
+    "modelPlaceholder": "Camry",
+    "year": "Year",
+    "selectYear": "Select year",
+    "licensePlate": "License Plate",
+    "platePlaceholder": "ABC-1234",
+    "notes": "Additional Notes",
+    "notesPlaceholder": "Any specific concerns or requests?",
+    "confirm": "Confirm Booking",
+    "processing": "Processing..."
+  },
+  "cart": {
+    "title": "Shopping",
+    "cart": "Cart",
+    "subtitle": "Review your items and proceed to checkout",
+    "empty": "Your Cart is Empty",
+    "emptyDesc": "Add some amazing products to get started!",
+    "startShopping": "Start Shopping",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "FREE",
+    "tax": "Tax (estimate)",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "continueShopping": "Continue Shopping",
+    "promoCode": "Promo Code",
+    "enterCode": "Enter code",
+    "apply": "Apply",
+    "clearCart": "Clear Cart",
+    "items": "Items",
+    "successTitle": "Order Placed Successfully!",
+    "successMsg": "Thank you for your purchase, {name}.<br>We will contact you shortly at {phone} to confirm detailed delivery.",
+    "orderRef": "Order Reference",
+    "saveRef": "Please save this reference number.",
+    "summary": "Order Summary",
+    "calculated": "CALCULATED AT CHECKOUT",
+    "baseRate": "Base rate for selected Wilaya",
+    "homeFee": "(+20% Home Delivery Fee)",
+    "cod": "Cash on Delivery",
+    "codDesc": "Pay comfortably when you receive your order.",
+    "shippingInfo": "Shipping Information",
+    "contactDetails": "Contact Details",
+    "deliveryAddress": "Delivery Address",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Select Wilaya",
+    "commune": "Commune (Baladiya)",
+    "selectCommune": "Select Commune",
+    "deliveryMethod": "Delivery Method",
+    "stopDesk": "Stop Desk",
+    "stopDeskDesc": "Pick up at agency",
+    "homeDelivery": "Home Delivery",
+    "extraFee": "+20% Extra Fee",
+    "addressPlaceholder": "Street, Building, Floor...",
+    "notesPlaceholder": "Any special instructions for delivery...",
+    "confirmOrder": "Confirm Order",
+    "phoneNumber": "Phone Number",
+    "name": "Full Name",
+    "address": "Address",
+    "notes": "Order Notes (Optional)"
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "Your trusted partner in automotive excellence since 2013",
+    "story": "Our Story",
+    "mission": "Our Mission",
+    "missionQuote": "To make quality automotive care accessible to everyone",
+    "values": "Our",
+    "valuesTitle": "Values",
+    "team": "Meet Our",
+    "teamTitle": "Team",
+    "teamSubtitle": "The people who make it all happen",
+    "ready": "Ready to Experience the Yacine Lubrifiants Difference?",
+    "readySubtitle": "Join thousands of satisfied customers who trust us with their vehicles",
+    "storyText": {
+      "p1": "Founded in 2013, Yacine Lubrifiants started as a small garage with a big dream: to provide car enthusiasts and everyday drivers with access to premium automotive products and expert service they can trust.",
+      "p2": "Over the years, we've grown from a single-bay shop to a comprehensive automotive destination, serving thousands of satisfied customers. Our commitment to quality, fair pricing, and exceptional customer service has made us a trusted name in the community.",
+      "p3": "Today, we offer an extensive range of accessories and professional maintenance services, all backed by our dedication to automotive excellence."
+    },
+    "missionText": {
+      "intro": "We believe that every vehicle deserves the best care, and every driver deserves transparency and honesty. That's why we:",
+      "list": [
+        "Source only the highest quality parts and accessories",
+        "Provide transparent, upfront pricing with no hidden fees",
+        "Employ certified technicians who love what they do",
+        "Build lasting relationships with our customers"
+      ]
+    },
+    "valuesList": {
+      "quality": {
+        "title": "Quality First",
+        "desc": "We never compromise on the quality of our products and services"
+      },
+      "customer": {
+        "title": "Customer Focus",
+        "desc": "Your satisfaction is our top priority"
+      },
+      "fair": {
+        "title": "Fair Pricing",
+        "desc": "Competitive prices without hidden fees"
+      },
+      "expert": {
+        "title": "Expert Team",
+        "desc": "Certified professionals with years of experience"
+      }
+    },
+    "roles": {
+      "founder": "Founder & CEO",
+      "mechanic": "Head Mechanic",
+      "service": "Customer Service",
+      "parts": "Parts Specialist"
+    }
+  },
+  "contact": {
+    "title": "Get In",
+    "touch": "Touch",
+    "subtitle": "We'd love to hear from you. Reach out to us anytime!",
+    "sendMessage": "Send Us a Message",
+    "messageSent": "Message Sent!",
+    "sentMsg": "We'll get back to you as soon as possible.",
+    "yourName": "Your Name",
+    "subject": "Subject",
+    "selectSubject": "Select a subject",
+    "general": "General Inquiry",
+    "product": "Product Question",
+    "serviceInquiry": "Service Inquiry",
+    "complaint": "Complaint",
+    "other": "Other",
+    "message": "Message",
+    "messagePlaceholder": "How can we help you?",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "contactInfo": "Contact Information",
+    "followUs": "Follow Us"
+  },
+  "footer": {
+    "description": "Your trusted destination for premium car accessories and professional automotive services.",
+    "quickLinks": "Quick Links",
+    "contactUs": "Contact Us",
+    "openingHours": "Opening Hours",
+    "weekdays": "Saturday - Thursday",
+    "friday": "Friday",
+    "sunday": "Sunday",
+    "closed": "Closed",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "common": {
+    "required": "*"
+  }
+}

@@ -17,14 +17,23 @@ export const useCartStore = defineStore('cart', () => {
       // Actions
       function addToCart(product) {
             const existingItem = items.value.find(item => item.id === product.id)
+            const currentStock = product.stock_quantity || 0
 
             if (existingItem) {
-                  existingItem.quantity++
+                  if (existingItem.quantity < currentStock) {
+                        existingItem.quantity++
+                  } else {
+                        console.warn('Cannot add more of this item, stock limit reached')
+                  }
             } else {
-                  items.value.push({
-                        ...product,
-                        quantity: 1
-                  })
+                  if (currentStock > 0) {
+                        items.value.push({
+                              ...product,
+                              quantity: 1
+                        })
+                  } else {
+                        console.warn('Item is out of stock')
+                  }
             }
       }
 
@@ -38,7 +47,15 @@ export const useCartStore = defineStore('cart', () => {
       function updateQuantity(productId, quantity) {
             const item = items.value.find(item => item.id === productId)
             if (item) {
-                  item.quantity = Math.max(0, quantity)
+                  const newQuantity = Math.max(0, quantity)
+                  const currentStock = item.stock_quantity || 0
+                  
+                  if (newQuantity <= currentStock) {
+                        item.quantity = newQuantity
+                  } else {
+                        item.quantity = currentStock // Max out at stock limit
+                  }
+                  
                   if (item.quantity === 0) {
                         removeFromCart(productId)
                   }

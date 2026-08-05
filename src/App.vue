@@ -1,27 +1,23 @@
 <script setup>
-import { RouterView } from 'vue-router'
-import NavBar from './components/NavBar.vue'
-import Footer from './components/Footer.vue'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import PublicLayout from '@/layouts/PublicLayout.vue'
+import AdminLayout from '@/layouts/AdminLayout.vue'
+import FloatingWhatsApp from '@/components/FloatingWhatsApp.vue'
+
+const route = useRoute()
+const layout = computed(() => {
+  return route.meta.layout === 'admin' ? AdminLayout : PublicLayout
+})
 </script>
 
 <template>
-  <div id="app" class="min-h-screen bg-dark">
-    <NavBar />
-    <main>
-      <RouterView />
-    </main>
-    <Footer />
-  </div>
+  <component :is="layout">
+    <RouterView />
+  </component>
+  <FloatingWhatsApp v-if="route.meta.layout !== 'admin'" />
 </template>
 
-<style scoped>
-#app {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-main {
-  flex: 1;
-}
+<style>
+/* Global styles can stay here if needed */
 </style>

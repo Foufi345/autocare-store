@@ -1,251 +1,128 @@
-# Yacine Autox - Dual-Purpose Automotive Website
+# Yacine Lubrifiants Webstore
 
-A modern, professional website for Yacine Autox, combining an e-commerce platform for car accessories with a service booking portal for automotive maintenance.
+A modern, responsive e-commerce and booking platform for Yacine Lubrifiants, built with Vue 3, Vite, Tailwind CSS, Pinia, and Supabase.
 
-## 🚀 Features
+## Features
 
-### E-Commerce System
-- **Product Catalog**: Browse 500+ premium car accessories
-- **Advanced Filtering**: Filter by category, make, model, year, and price range
-- **Smart Search**: Real-time product search functionality
-- **Shopping Cart**: Full cart management with quantity controls
-- **Responsive Grid**: Beautiful product cards with hover effects
+- **E-Commerce Shop**: Browse and filter products by category, vehicle compatibility, and price.
+- **Service Booking**: Allow customers to book service appointments (e.g., oil changes, maintenance) online.
+- **Cart & Checkout**: A streamlined checkout process with dynamic cart management.
+- **Admin Dashboard**: A secure, authenticated backend to manage products, categories, orders, bookings, promo codes, and site settings.
+- **Realtime Sync**: Orders and Bookings appear in the Admin Dashboard instantly via Supabase Realtime without needing a refresh.
+- **Secure by Default**: Powered by Supabase Authentication and robust PostgreSQL Row Level Security (RLS) policies.
 
-### Service Booking System
-- **Oil Change Services**: Multiple service packages (Basic, Synthetic, Full Service)
-- **Interactive Booking Form**: Schedule appointments with date/time picker
-- **Vehicle Details**: Capture car make, model, year, and license plate
-- **Location Integration**: Google Maps integration showing shop location
-- **Opening Hours Display**: Clear visibility of business hours
+## Brand Guidelines
 
-### User Experience
-- **Mobile-First Design**: Fully responsive across all devices
-- **Dark Mode Theme**: Professional automotive aesthetic with logo-derived colors
-- **Smooth Animations**: Micro-interactions and transitions throughout
-- **Fast Performance**: Optimized Vue.js SPA with lazy-loaded routes
-- **SEO Optimized**: Proper meta tags, headings, and semantic HTML
+The project was rebranded to **Yacine Lubrifiants** (formerly Yacine Autox), positioning as a premium auto parts, battery, and express oil-change shop.
 
-## 🎨 Design System
+- **Primary Color (Gold)**: `#FFB800` (Used for accents, buttons, glowing borders).
+- **Secondary Color (Silver)**: `#C0C0C0` (Used for secondary elements, extracted from the metallic silver logo).
+- **Dark Base**: `#0A0B0D` (Used for main background, with elevated surfaces at `#141519` and `#1C1D21`).
+- **Typography**: 
+  - **Latin**: Outfit (headings) & Inter (body).
+  - **Arabic**: Tajawal (headings) & IBM Plex Sans Arabic (body).
+- **Tagline**: Vidange Huile Moteur & Accessoires Auto - Blida, Algérie.
 
-### Color Palette (Logo-Derived)
-- **Primary Red/Orange**: `#E63946` - CTAs, highlights, and important elements
-- **Secondary Silver/Gray**: `#A8A9AD` - Borders, subtle accents
-- **Dark Background**: `#0F0F0F`, `#1A1A1A`, `#2A2A2A` - Premium dark theme
+## Tech Stack
 
-### Typography
-- **Headings**: Outfit (Google Fonts)
-- **Body**: Inter (Google Fonts)
-
-## 🛠️ Tech Stack
-
-- **Frontend Framework**: Vue.js 3 (Composition API)
-- **Routing**: Vue Router 4 (SPA with lazy loading)
-- **State Management**: Pinia
-- **Styling**: Tailwind CSS 3
+- **Frontend Framework**: Vue 3 (Composition API)
 - **Build Tool**: Vite
-- **Development**: Hot Module Replacement (HMR)
+- **Styling**: Tailwind CSS
+- **State Management**: Pinia
+- **Routing**: Vue Router
+- **Backend & Database**: Supabase (PostgreSQL, Auth, Storage, Realtime)
 
-## 📂 Project Structure
+## Architecture
 
-```
-yacine-autox-webstore/
-├── src/
-│   ├── assets/
-│   │   ├── logo.png
-│   │   └── main.css (Tailwind styles)
-│   ├── components/
-│   │   ├── NavBar.vue
-│   │   ├── Footer.vue
-│   │   ├── ProductCard.vue
-│   │   └── ServiceBookingForm.vue
-│   ├── views/
-│   │   ├── HomeView.vue
-│   │   ├── ShopView.vue
-│   │   ├── ServicesView.vue
-│   │   ├── CartView.vue
-│   │   ├── AboutView.vue
-│   │   └── ContactView.vue
-│   ├── router/
-│   │   └── index.js
-│   ├── stores/
-│   │   └── cart.js
-│   ├── App.vue
-│   └── main.js
-├── public/
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── postcss.config.js
-└── vite.config.js
-```
+This project is built on a fully relational, scalable database using **Supabase**.
+The frontend interacts directly with the Supabase API. Data integrity and security are strictly enforced at the database level via Row Level Security (RLS) and custom PL/pgSQL functions.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js (v16 or higher)
+- Node.js (v16+)
 - npm or yarn
+- A Supabase Project (Create one for free at [supabase.com](https://supabase.com))
 
-### Installation
+### 1. Database Setup
 
-1. Clone the repository
+You need to provision your Supabase database using the included SQL migration.
+
+1. Open your Supabase Dashboard and go to the **SQL Editor**.
+2. Copy the contents of `supabase/migrations/20240724013009_initial_schema.sql`.
+3. Paste and run the SQL script. This will:
+   - Create all necessary tables (`products`, `orders`, `profiles`, etc.)
+   - Set up Row Level Security (RLS) policies
+   - Insert some initial seed data.
+
+### 2. Environment Variables
+
+Create a `.env.local` file in the root of the project by copying `.env.example`:
+
 ```bash
-git clone <repository-url>
-cd yacine-autox-webstore
+cp .env.example .env.local
 ```
 
-2. Install dependencies
+Fill in the variables with your Supabase project credentials (found in Project Settings -> API):
+
+```env
+VITE_SUPABASE_URL=your_project_url_here
+VITE_SUPABASE_ANON_KEY=your_anon_key_here
+```
+
+**⚠️ IMPORTANT**: Never expose the Supabase `service_role` key in your frontend environment variables.
+
+### 3. Installation
+
+Install the project dependencies:
+
 ```bash
 npm install
 ```
 
-3. Start development server
+### 4. Running the Development Server
+
+Start the Vite development server:
+
 ```bash
 npm run dev
 ```
 
-4. Open your browser and navigate to `http://localhost:5173`
+The app will be available at `http://localhost:5173`.
 
-### Build for Production
+## Admin Dashboard
 
-```bash
-npm run build
+The Admin Dashboard is accessible at `/admin`.
+
+### Creating the First Admin
+
+Because the app strictly relies on RLS and avoids using the `service_role` key on the frontend, you cannot create the first administrator from the web UI.
+
+1. Go to your **Supabase Dashboard** -> **Authentication** -> **Users**.
+2. Click **Add User** -> **Invite User** (or manually create one).
+3. Once the user is created and they log in for the first time, a row is automatically generated in the `profiles` table.
+4. Go to the **Supabase Dashboard** -> **Table Editor** -> `profiles`.
+5. Find the user row and change their `role` from `customer` to `super_admin`.
+
+They can now log into `/admin` and fully manage the platform, including promoting other users.
+
+## Project Structure
+
 ```
-
-The optimized production build will be in the `dist/` folder.
-
-### Preview Production Build
-
-```bash
-npm run preview
+├── public/                 # Static assets
+├── src/
+│   ├── assets/             # Global CSS and images
+│   ├── components/         # Reusable Vue components (UI elements, cards, forms)
+│   ├── layouts/            # Layout wrappers (Public vs Admin)
+│   ├── lib/                # Library initializations (e.g., supabase.js)
+│   ├── router/             # Vue Router configuration and navigation guards
+│   ├── stores/             # Pinia state management (cart, auth, toast)
+│   ├── views/              # Page-level components
+│   │   ├── admin/          # Admin Dashboard views
+│   │   └── ...             # Public facing views
+│   ├── App.vue             # Root component
+│   └── main.js             # Entry point
+├── supabase/
+│   └── migrations/         # SQL definitions and seed data
+└── tailwind.config.js      # Tailwind CSS configuration
 ```
-
-## 📱 Pages
-
-### Home (`/`)
-- Hero section with dual CTAs
-- Feature highlights
-- Category showcase
-- Stats display
-- Call-to-action sections
-
-### Shop (`/shop`)
-- Product grid with filters
-- Search functionality
-- Category filtering
-- Price range slider
-- Sort options
-- Add to cart
-
-### Services (`/services`)
-- Service packages display
-- Location & hours information
-- Google Maps integration
-- Booking form with:
-  - Service selection
-  - Personal information
-  - Date/time picker
-  - Vehicle details
-  - Additional notes
-
-### Cart (`/cart`)
-- Cart items list
-- Quantity controls
-- Order summary with tax calculation
-- Promo code field
-- Checkout CTA
-
-### About (`/about`)
-- Company story
-- Mission statement
-- Core values
-- Team members
-
-### Contact (`/contact`)
-- Contact form
-- Business information
-- Google Maps
-- Social media links
-
-## 🎯 Key Components
-
-### NavBar
-- Responsive navigation
-- Mobile menu toggle
-- Cart icon with item count
-- Active route highlighting
-
-### ProductCard
-- Product image/emoji
-- Rating display
-- Price
-- Add to cart button
-- Hover effects
-
-### ServiceBookingForm
-- Multi-step form validation
-- Date/time selection
-- Vehicle information capture
-- Success state animation
-- API endpoint ready
-
-### Footer
-- Quick links
-- Contact information
-- Opening hours
-- Social media links
-- Legal links
-
-## 🔧 Customization
-
-### Colors
-Edit `tailwind.config.js` to modify the color palette:
-```javascript
-theme: {
-  extend: {
-    colors: {
-      primary: {...},
-      secondary: {...},
-      dark: {...}
-    }
-  }
-}
-```
-
-### Products
-Update the products array in `src/views/ShopView.vue` to add/modify products.
-
-### Services
-Modify the services array in `src/views/ServicesView.vue` to change service offerings.
-
-## 📊 Features Roadmap
-
-- [ ] Backend API integration
-- [ ] User authentication
-- [ ] Order processing
-- [ ] Payment gateway integration
-- [ ] Admin dashboard
-- [ ] Real-time availability checking
-- [ ] Email notifications
-- [ ] Customer reviews
-- [ ] Wishlist functionality
-- [ ] Multi-language support
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 📞 Contact
-
-**Yacine Autox**
-- Address: N29, Bouinan
-- Phone: +213 540 567 890
-- Email: info@yacineautox.com
-- Hours: Sun-Thu 9AM-6PM, Fri 9AM-11AM
-
----
-
-Built with ❤️ using Vue.js and Tailwind CSS

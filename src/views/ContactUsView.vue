@@ -1,8 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useSettingsStore } from '@/stores/settings'
 
 const { t } = useI18n()
+const settings = useSettingsStore()
+
+onMounted(() => {
+  settings.fetchSettings()
+})
 
 const formData = ref({
   name: '',
@@ -117,7 +123,7 @@ const submitForm = async () => {
             <button type="submit" :disabled="loading"
               class="btn-primary w-full py-4 disabled:opacity-50 disabled:cursor-not-allowed">
               <span v-if="!loading" class="flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -125,7 +131,7 @@ const submitForm = async () => {
                 {{ t('contact.send') }}
               </span>
               <span v-else class="flex items-center justify-center">
-                <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none"
+                <svg class="animate-spin h-5 w-5 me-2" xmlns="http://www.w3.org/2000/svg" fill="none"
                   viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor"
@@ -147,7 +153,7 @@ const submitForm = async () => {
             <div class="space-y-6">
               <!-- Address -->
               <div class="flex items-start">
-                <div class="bg-primary/10 p-3 rounded-lg mr-4 flex-shrink-0">
+                <div class="bg-primary/10 p-3 rounded-lg me-4 flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -158,13 +164,13 @@ const submitForm = async () => {
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ t('services.address') }}</h3>
-                  <p class="text-gray-600 dark:text-gray-400">N29, Bouinan</p>
+                  <p class="text-gray-600 dark:text-gray-400">{{ settings.contactInfo.address }}</p>
                 </div>
               </div>
 
               <!-- Phone -->
               <div class="flex items-start">
-                <div class="bg-primary/10 p-3 rounded-lg mr-4 flex-shrink-0">
+                <div class="bg-primary/10 p-3 rounded-lg me-4 flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -173,15 +179,14 @@ const submitForm = async () => {
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ t('services.phone') }}</h3>
-                  <a href="tel:+1234567890"
-                    class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">+213 540
-                    789 345</a>
+                  <a :href="'tel:' + settings.contactInfo.phone.replace(/\\s/g, '')"
+                    class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">{{ settings.contactInfo.phone }}</a>
                 </div>
               </div>
 
               <!-- Email -->
               <div class="flex items-start">
-                <div class="bg-primary/10 p-3 rounded-lg mr-4 flex-shrink-0">
+                <div class="bg-primary/10 p-3 rounded-lg me-4 flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -190,14 +195,14 @@ const submitForm = async () => {
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ t('services.email') }}</h3>
-                  <a href="mailto:info@yacineautox.com"
-                    class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">info@yacineautox.com</a>
+                  <a :href="'mailto:' + settings.contactInfo.email"
+                    class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">{{ settings.contactInfo.email }}</a>
                 </div>
               </div>
 
               <!-- Hours -->
               <div class="flex items-start">
-                <div class="bg-primary/10 p-3 rounded-lg mr-4 flex-shrink-0">
+                <div class="bg-primary/10 p-3 rounded-lg me-4 flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -205,24 +210,18 @@ const submitForm = async () => {
                   </svg>
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ t('footer.openingHours') }}</h3>
-                  <p class="text-gray-600 dark:text-gray-400">{{ t('footer.weekdays') }}: 8:00 AM - 6:00 PM</p>
-                  <p class="text-gray-600 dark:text-gray-400">{{ t('footer.friday') }}: 9:00 AM - 11:00 AM</p>
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ t('footer.openingHours') }}</h3>
+                  <div class="space-y-1 max-w-xs">
+                    <p v-for="hour in settings.businessHours" :key="hour.label" class="text-sm flex justify-between text-gray-600 dark:text-gray-400">
+                      <span class="capitalize font-medium text-gray-700 dark:text-gray-300">{{ hour.label }}:</span>
+                      <span :class="hour.value.toLowerCase() === 'closed' ? 'text-red-500 font-semibold' : 'text-gray-900 dark:text-gray-100 font-medium'">{{ hour.value }}</span>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Map -->
-          <div class="card">
-            <h3 class="text-xl font-heading font-semibold text-gray-900 dark:text-gray-100 mb-4">{{
-              t('services.location') }}</h3>
-            <div class="rounded-lg overflow-hidden border border-gray-200 dark:border-secondary-800 h-64">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d931.885070331275!2d2.98780076916304!3d36.5322886032777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f071cda9108ab%3A0xb1519efe056a27bf!2sN29%2C%20Bouinan!5e0!3m2!1sen!2sdz!4v1765672327188!5m2!1sen!2sdz"
-                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </div>
-          </div>
 
           <!-- Social Links -->
           <div class="card">

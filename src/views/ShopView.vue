@@ -1,19 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { useCartStore } from '@/stores/cart'
 import { useI18n } from 'vue-i18n'
-
-import { useProductStore } from '@/stores/products'
-import { storeToRefs } from 'pinia'
-
-// ... existing imports
+import { supabase } from '@/lib/supabase'
 
 const { t } = useI18n()
 const cartStore = useCartStore()
-const productStore = useProductStore()
-const { products } = storeToRefs(productStore)
-
 
 // Filters
 const searchQuery = ref('')
@@ -24,41 +17,67 @@ const sortBy = ref('name')
 const categories = ['All', 'exterior', 'interior', 'lighting', 'performance', 'wheels', 'audio']
 const makes = ['All', 'Universal', 'Toyota', 'Honda', 'Ford', 'BMW', 'Mercedes']
 
-// Filtered and sorted products
-const filteredProducts = computed(() => {
-  let filtered = products.value
+const products = ref([])
+const loading = ref(false)
 
-  // Search filter
-  if (searchQuery.value) {
-    filtered = filtered.filter(p =>
-      p.name.toLowerCase().includes(searchQuery.value.toLowerCase())
-    )
+const fetchProducts = async () => {
+  loading.value = true
+  try {
+    let query = supabase
+      .from('products')
+      .select('*, categories(slug), product_images(url)')
+      .eq('is_active', true)
+
+    if (searchQuery.value) {
+      query = query.ilike('name', `%${searchQuery.value}%`)
+    }
+
+    if (selectedCategory.value && selectedCategory.value !== 'All') {
+      // Need to filter by category slug. Since categories is a joined table, we use inner join filtering syntax in Supabase:
+      query = query.eq('categories.slug', selectedCategory.value)
+    }
+
+    if (selectedMake.value && selectedMake.value !== 'All') {
+      query = query.eq('make', selectedMake.value)
+    }
+
+    // Sort
+    if (sortBy.value === 'price-low') {
+      query = query.order('price', { ascending: true })
+    } else if (sortBy.value === 'price-high') {
+      query = query.order('price', { ascending: false })
+    } else if (sortBy.value === 'rating') {
+      query = query.order('rating', { ascending: false })
+    } else {
+      query = query.order('name', { ascending: true })
+    }
+
+    const { data, error } = await query
+
+    if (error) throw error
+
+    // Map data to match component expectations
+    products.value = data
+      .filter(p => p.categories !== null) // Ensure inner join works correctly for category filter
+      .map(p => ({
+        ...p,
+        category: p.categories?.slug || 'uncategorized',
+        image: p.product_images?.[0]?.url || ''
+      }))
+      
+  } catch (err) {
+    console.error('Error fetching products:', err)
+  } finally {
+    loading.value = false
   }
+}
 
-  // Category filter
-  if (selectedCategory.value && selectedCategory.value !== 'All') {
-    filtered = filtered.filter(p => p.category === selectedCategory.value)
-  }
+watch([searchQuery, selectedCategory, selectedMake, sortBy], () => {
+  fetchProducts()
+}, { deep: true })
 
-  // Make filter
-  if (selectedMake.value && selectedMake.value !== 'All') {
-    filtered = filtered.filter(p => p.make === selectedMake.value)
-  }
-
-
-
-  // Sort
-  if (sortBy.value === 'price-low') {
-    filtered.sort((a, b) => a.price - b.price)
-  } else if (sortBy.value === 'price-high') {
-    filtered.sort((a, b) => b.price - a.price)
-  } else if (sortBy.value === 'rating') {
-    filtered.sort((a, b) => b.rating - a.rating)
-  } else {
-    filtered.sort((a, b) => a.name.localeCompare(b.name))
-  }
-
-  return filtered
+onMounted(() => {
+  fetchProducts()
 })
 
 const resetFilters = () => {
@@ -87,7 +106,7 @@ const resetFilters = () => {
           <div class="lg:col-span-2">
             <label class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">{{ t('shop.search')
               }}</label>
-            <input v-model="searchQuery" type="text" :placeholder="t('shop.searchPlaceholder')" class="input-field" />
+            <input v-model.lazy="searchQuery" @keyup.enter="fetchProducts" type="text" :placeholder="t('shop.searchPlaceholder')" class="input-field" />
           </div>
 
           <!-- Category Filter -->
@@ -124,8 +143,6 @@ const resetFilters = () => {
           </div>
         </div>
 
-
-
         <!-- Reset Button -->
         <div class="mt-4 flex justify-end">
           <button @click="resetFilters"
@@ -136,15 +153,20 @@ const resetFilters = () => {
       </div>
 
       <!-- Results Count -->
-      <div class="mb-6 text-gray-600 dark:text-gray-400">
-        {{ t('shop.showing') }} <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ filteredProducts.length
+      <div class="mb-6 text-gray-600 dark:text-gray-400" v-if="!loading">
+        {{ t('shop.showing') }} <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ products.length
           }}</span> {{ t('shop.products') }}
       </div>
 
+      <!-- Loading State -->
+      <div v-if="loading" class="text-center py-20">
+        <span class="animate-spin text-4xl inline-block">⏳</span>
+      </div>
+      
       <!-- Products Grid -->
-      <div v-if="filteredProducts.length > 0"
+      <div v-else-if="products.length > 0"
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <ProductCard v-for="product in filteredProducts" :key="product.id" :product="product" />
+        <ProductCard v-for="product in products" :key="product.id" :product="product" />
       </div>
 
       <!-- No Results -->

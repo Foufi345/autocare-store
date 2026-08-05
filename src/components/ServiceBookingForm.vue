@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { supabase } from '@/lib/supabase'
 
 const { t } = useI18n()
 
@@ -8,11 +9,15 @@ const props = defineProps({
   selectedService: {
     type: Object,
     default: null
+  },
+  services: {
+    type: Array,
+    default: () => []
   }
 })
 
 const formData = ref({
-  service: '',
+  service_id: '',
   name: '',
   phone: '',
   date: '',
@@ -29,7 +34,7 @@ const submitted = ref(false)
 
 watch(() => props.selectedService, (newService) => {
   if (newService) {
-    formData.value.service = newService.name
+    formData.value.service_id = newService.id
   }
 }, { immediate: true })
 
@@ -73,50 +78,62 @@ const submitBooking = async () => {
 
   loading.value = true
 
-  const bookingData = {
-    booking_id: `BK-${Math.floor(Math.random() * 100000)}`,
-    submission_date: new Date().toLocaleString(),
-    service: formData.value.service,
-    name: formData.value.name,
-    phone: "'" + formData.value.phone,
-    preferred_date: formData.value.date,
-    preferred_time: formData.value.time,
-    car_make: formData.value.carMake,
-    car_model: formData.value.carModel,
-    car_year: formData.value.carYear,
-    license_plate: formData.value.licensePlate,
-    notes: formData.value.notes
+  const generatedBookingNumber = `BK-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`
+
+  // Format time properly if needed, but since it's just '08:00 AM', we can insert as is if it fits the schema (Postgres `time` needs to be parsable). Let's convert to 24h format for Postgres time column.
+  let timeStr = formData.value.time
+  if (timeStr) {
+    const [time, modifier] = timeStr.split(' ');
+    let [hours, minutes] = time.split(':');
+    if (hours === '12') {
+      hours = '00';
+    }
+    if (modifier === 'PM') {
+      hours = parseInt(hours, 10) + 12;
+    }
+    timeStr = `${hours}:${minutes}:00`
   }
 
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-ReS7ZNzY92S5AkQGk8aEqmUqDllYnwZq79k2dPA_jNoPy4EqMHCMRySwQsd5n_rT/exec'
+  const bookingData = {
+    booking_number: generatedBookingNumber,
+    service_package_id: formData.value.service_id,
+    customer_name: formData.value.name,
+    phone: formData.value.phone,
+    vehicle_make: formData.value.carMake,
+    vehicle_model: formData.value.carModel,
+    vehicle_year: parseInt(formData.value.carYear) || null,
+    license_plate: formData.value.licensePlate,
+    preferred_date: formData.value.date,
+    preferred_time: timeStr,
+    notes: formData.value.notes,
+    status: 'pending'
+  }
 
-  fetch(GOOGLE_SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(bookingData)
-  })
-    .then(() => {
-      loading.value = false
-      submitted.value = true
+  try {
+    const { error } = await supabase
+      .from('bookings')
+      .insert(bookingData)
 
-      setTimeout(() => {
-        submitted.value = false
-        resetForm()
-      }, 5000)
-    })
-    .catch(error => {
-      console.error('Error submitting booking:', error)
-      loading.value = false
-      alert('There was an error submitting your booking. Please try again.')
-    })
+    if (error) throw error
+
+    loading.value = false
+    submitted.value = true
+
+    setTimeout(() => {
+      submitted.value = false
+      resetForm()
+    }, 5000)
+
+  } catch (error) {
+    console.error('Error submitting booking:', error)
+    loading.value = false
+    alert('There was an error submitting your booking. Please try again.')
+  }
 }
 
 const resetForm = () => {
   formData.value = {
-    service: props.selectedService?.name || '',
+    service_id: props.selectedService?.id || '',
     name: '',
     phone: '',
     date: '',
@@ -158,11 +175,11 @@ const getMinDate = () => {
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
           {{ t('booking.service') }} <span class="text-red-500">*</span>
         </label>
-        <select v-model="formData.service" required class="input-field">
+        <select v-model="formData.service_id" required class="input-field">
           <option value="">{{ t('booking.selectService') }}</option>
-          <option value="Basic Oil Change">Basic Oil Change - 39.99 DA</option>
-          <option value="Synthetic Oil Change">Synthetic Oil Change - 69.99 DA</option>
-          <option value="Full Service Package">Full Service Package - 129.99 DA</option>
+          <option v-for="service in props.services" :key="service.id" :value="service.id">
+            <span dir="ltr">{{ service.name }} - {{ service.price }} DA</span>
+          </option>
         </select>
       </div>
 
@@ -265,7 +282,7 @@ const getMinDate = () => {
         <button type="submit" :disabled="loading"
           class="btn-primary w-full text-lg py-4 disabled:opacity-50 disabled:cursor-not-allowed">
           <span v-if="!loading" class="flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 me-2" fill="none" viewBox="0 0 24 24"
               stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -273,7 +290,7 @@ const getMinDate = () => {
             {{ t('booking.confirm') }}
           </span>
           <span v-else class="flex items-center justify-center">
-            <svg class="animate-spin h-6 w-6 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <svg class="animate-spin h-6 w-6 me-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor"
                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
@@ -284,7 +301,7 @@ const getMinDate = () => {
         </button>
       </div>
       <!-- Honeypot Field -->
-      <div class="opacity-0 absolute top-0 left-0 h-0 w-0 overflow-hidden -z-10">
+      <div class="opacity-0 absolute top-0 start-0 h-0 w-0 overflow-hidden -z-10">
         <label for="booking_url">Website URL</label>
         <input type="text" id="booking_url" v-model="spamCheck" tabindex="-1" autocomplete="off">
       </div>

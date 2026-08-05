@@ -1,19 +1,32 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
-import { computed } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useProductStore } from '@/stores/products'
 import { useCartStore } from '@/stores/cart'
 import { useI18n } from 'vue-i18n'
+import { cldUrl } from '@/lib/cloudinary'
+import { getLocalized } from '@/utils/localize'
 
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const productStore = useProductStore()
 const cartStore = useCartStore()
 
-const product = computed(() => {
-      return productStore.getProductById(route.params.id)
+const product = ref(null)
+const loading = ref(true)
+
+onMounted(async () => {
+      product.value = await productStore.getProductById(route.params.id)
+      loading.value = false
 })
+
+const optimizedImage = computed(() => {
+      return product.value?.image ? cldUrl(product.value.image, { width: 800, crop: 'fit' }) : ''
+})
+
+const localizedName = computed(() => product.value ? getLocalized(product.value.name, locale.value) : '')
+const localizedDescription = computed(() => product.value ? getLocalized(product.value.description, locale.value) : '')
 
 const addToCart = () => {
       if (product.value) {
@@ -34,11 +47,15 @@ const renderStars = (rating) => {
 <template>
       <div class="product-view py-12 bg-white dark:bg-dark min-h-screen">
             <div class="container mx-auto px-4">
-                  <div v-if="product" class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                  <div v-if="loading" class="text-center py-20">
+                        <span class="animate-spin text-4xl inline-block">⏳</span>
+                  </div>
+                  <div v-else-if="product" class="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <!-- Product Image -->
                         <div class="bg-gray-100 dark:bg-dark-light rounded-lg p-8 flex items-center justify-center">
-                              <img :src="product.image" :alt="product.name"
+                              <img v-if="optimizedImage" :src="optimizedImage" :alt="localizedName"
                                     class="w-full h-auto object-cover rounded-lg shadow-lg" />
+                              <div v-else class="text-6xl">📦</div>
                         </div>
 
                         <!-- Product Details -->
@@ -48,9 +65,9 @@ const renderStars = (rating) => {
                                           product.category }}</span>
                                     <h1
                                           class="text-4xl font-heading font-bold text-gray-900 dark:text-gray-100 mt-2 mb-4">
-                                          {{ product.name }}</h1>
+                                          {{ localizedName }}</h1>
 
-                                    <div class="flex items-center space-x-4 mb-4">
+                                    <div class="flex items-center space-x-4 rtl:space-x-reverse mb-4">
                                           <div class="text-yellow-400 text-xl">
                                                 {{ renderStars(product.rating) }}
                                           </div>
@@ -59,11 +76,11 @@ const renderStars = (rating) => {
                                     </div>
 
                                     <div class="text-3xl font-bold text-primary mb-6">
-                                          {{ product.price.toFixed(2) }} DA
+                                          <span dir="ltr">{{ product.price.toFixed(2) }} DA</span>
                                     </div>
 
                                     <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-6">
-                                          {{ product.description }}
+                                          {{ localizedDescription }}
                                     </p>
 
                                     <div class="mb-8">
@@ -72,7 +89,7 @@ const renderStars = (rating) => {
                                           <ul class="space-y-2">
                                                 <li v-for="feature in product.features" :key="feature"
                                                       class="flex items-center text-gray-600 dark:text-gray-300">
-                                                      <svg class="w-5 h-5 text-green-500 mr-2" fill="none"
+                                                      <svg class="w-5 h-5 text-green-500 me-2" fill="none"
                                                             stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                                   stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -84,7 +101,7 @@ const renderStars = (rating) => {
 
                                     <div class="flex gap-4">
                                           <button @click="addToCart"
-                                                class="flex-1 bg-primary hover:bg-primary-600 text-white px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 font-bold text-lg">
+                                                class="flex-1 bg-primary hover:bg-primary-600 text-white px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 rtl:space-x-reverse font-bold text-lg">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
                                                       viewBox="0 0 24 24" stroke="currentColor">
                                                       <path stroke-linecap="round" stroke-linejoin="round"
@@ -98,7 +115,7 @@ const renderStars = (rating) => {
 
                               <div class="border-t border-gray-200 dark:border-secondary-800 pt-6">
                                     <div class="flex items-center text-gray-500 dark:text-gray-400 text-sm">
-                                          <span class="mr-4">{{ t('product.make') }}: {{ product.make }}</span>
+                                          <span class="me-4">{{ t('product.make') }}: {{ product.make }}</span>
                                           <span>{{ t('product.id') }}: {{ product.id }}</span>
                                     </div>
                               </div>

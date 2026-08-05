@@ -7,47 +7,55 @@ export default {
       ],
       theme: {
             extend: {
+                  transitionTimingFunction: {
+                        'out-smooth': 'var(--ease-out-smooth)',
+                  },
+                  transitionDuration: {
+                        '400': 'var(--duration-400)',
+                        '600': 'var(--duration-600)',
+                        '800': 'var(--duration-800)',
+                  },
                   colors: {
-                        // Yacine Autox brand colors from logo
+                        // Yacine Lubrifiants brand colors
                         primary: {
-                              DEFAULT: '#E63946', // Red/Orange from logo
-                              50: '#FDEBEC',
-                              100: '#FBD7D9',
-                              200: '#F7AFB3',
-                              300: '#F3878D',
-                              400: '#EF5F67',
-                              500: '#E63946',
-                              600: '#D81C2A',
-                              700: '#A61520',
-                              800: '#740F16',
-                              900: '#42080D',
+                              DEFAULT: '#FFB800',
+                              50: '#FFF8E6',
+                              100: '#FFEDCC',
+                              200: '#FFD999',
+                              300: '#FFC666',
+                              400: '#FFB800',
+                              500: '#E6A600',
+                              600: '#B38100',
+                              700: '#805C00',
+                              800: '#4D3700',
+                              900: '#1A1200',
                         },
                         secondary: {
-                              DEFAULT: '#A8A9AD', // Silver/Gray from logo
-                              50: '#F7F7F8',
-                              100: '#EFEFF0',
-                              200: '#DFDFE1',
-                              300: '#CFCFD2',
-                              400: '#BFBFC3',
-                              500: '#A8A9AD',
-                              600: '#87888D',
-                              700: '#66676B',
-                              800: '#454649',
-                              900: '#242527',
+                              DEFAULT: '#C0C0C0', // Metallic Silver placeholder
+                              50: '#F8F9FA',
+                              100: '#F1F3F5',
+                              200: '#E9ECEF',
+                              300: '#DEE2E6',
+                              400: '#CED4DA',
+                              500: '#ADB5BD',
+                              600: '#868E96',
+                              700: '#495057',
+                              800: '#343A40',
+                              900: '#212529',
                         },
                         dark: {
-                              DEFAULT: '#0F0F0F', // Main dark background
-                              lighter: '#1A1A1A',
-                              light: '#2A2A2A',
+                              DEFAULT: '#0A0B0D', // Main dark background
+                              lighter: '#141519',
+                              light: '#1C1D21',
                         }
                   },
                   fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        heading: ['Outfit', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
+                        heading: ['Outfit', 'Tajawal', 'system-ui', 'sans-serif'],
                   },
                   boxShadow: {
-                        'glow': '0 0 20px rgba(230, 57, 70, 0.5)',
-                        'glow-sm': '0 0 10px rgba(230, 57, 70, 0.3)',
+                        'glow': '0 0 20px rgba(255, 184, 0, 0.5)',
+                        'glow-sm': '0 0 10px rgba(255, 184, 0, 0.3)',
                   }
             },
       },

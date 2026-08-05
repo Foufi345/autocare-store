@@ -2,8 +2,9 @@
 import { useCartStore } from '@/stores/cart'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { getLocalized } from '@/utils/localize'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const cartStore = useCartStore()
 
 const updateQuantity = (productId, newQuantity) => {
@@ -32,22 +33,22 @@ const removeItem = (productId) => {
         <!-- Cart Items -->
         <div class="lg:col-span-2 space-y-4">
           <transition-group enter-active-class="transition-all duration-300 ease-out"
-            enter-from-class="opacity-0 translate-x-4" enter-to-class="opacity-100 translate-x-0"
-            leave-active-class="transition-all duration-200 ease-in" leave-from-class="opacity-100 translate-x-0"
-            leave-to-class="opacity-0 -translate-x-4">
+            enter-from-class="opacity-0 translate-x-4 rtl:-translate-x-4 rtl:translate-x-4" enter-to-class="opacity-100 translate-x-0 rtl:-translate-x-0 rtl:translate-x-0"
+            leave-active-class="transition-all duration-200 ease-in" leave-from-class="opacity-100 translate-x-0 rtl:-translate-x-0 rtl:translate-x-0"
+            leave-to-class="opacity-0 -translate-x-4 rtl:translate-x-4">
             <div v-for="item in cartStore.items" :key="item.id"
               class="card flex flex-col sm:flex-row items-center gap-6">
               <!-- Product Image -->
               <div
                 class="bg-gray-100 dark:bg-dark-light rounded-lg w-32 h-32 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                <img :src="item.image" :alt="item.name" class="w-full h-full object-cover" />
+                <img :src="item.image" :alt="getLocalized(item.name, locale)" class="w-full h-full object-cover" loading="lazy" />
               </div>
 
               <!-- Product Info -->
-              <div class="flex-1 text-center sm:text-left">
-                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ item.name }}</h3>
+              <div class="flex-1 text-center sm:text-start">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ getLocalized(item.name, locale) }}</h3>
                 <p class="text-sm text-gray-500 dark:text-gray-400 capitalize mb-2">{{ item.category }}</p>
-                <p class="text-2xl font-bold text-primary">{{ item.price.toFixed(2) }} DA</p>
+                <p class="text-2xl font-bold text-primary"><span dir="ltr">{{ item.price.toFixed(2) }} DA</span></p>
               </div>
 
               <!-- Quantity Controls -->
@@ -84,7 +85,7 @@ const removeItem = (productId) => {
               </div>
 
               <!-- Item Subtotal -->
-              <div class="text-right min-w-[100px]">
+              <div class="text-end min-w-[100px]">
                 <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">{{ t('cart.subtotal') }}</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ (item.price *
                   item.quantity).toFixed(2) }} DA</p>
@@ -95,7 +96,7 @@ const removeItem = (productId) => {
           <!-- Clear Cart Button -->
           <button @click="cartStore.clearCart"
             class="text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors duration-300 flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" fill="none" viewBox="0 0 24 24"
               stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -112,7 +113,7 @@ const removeItem = (productId) => {
             <div class="space-y-4 mb-6">
               <div class="flex justify-between text-gray-700 dark:text-gray-300">
                 <span>{{ t('cart.items') }} ({{ cartStore.itemCount }})</span>
-                <span>{{ cartStore.totalPrice.toFixed(2) }} DA</span>
+                <span><span dir="ltr">{{ cartStore.totalPrice.toFixed(2) }} DA</span></span>
               </div>
               <div class="flex justify-between text-gray-700 dark:text-gray-300">
                 <span>{{ t('cart.shipping') }}</span>
@@ -120,13 +121,13 @@ const removeItem = (productId) => {
               </div>
               <div class="flex justify-between text-gray-700 dark:text-gray-300">
                 <span>{{ t('cart.tax') }}</span>
-                <span>{{ (cartStore.totalPrice * 0.08).toFixed(2) }} DA</span>
+                <span><span dir="ltr">{{ (cartStore.totalPrice * 0.08).toFixed(2) }} DA</span></span>
               </div>
 
               <div class="border-t border-gray-200 dark:border-secondary-800 pt-4">
                 <div class="flex justify-between text-xl font-bold">
                   <span class="text-gray-900 dark:text-gray-100">{{ t('cart.total') }}</span>
-                  <span class="text-primary">{{ (cartStore.totalPrice * 1.08).toFixed(2) }} DA</span>
+                  <span class="text-primary"><span dir="ltr">{{ (cartStore.totalPrice * 1.08).toFixed(2) }} DA</span></span>
                 </div>
               </div>
             </div>
