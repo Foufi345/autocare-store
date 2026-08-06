@@ -1,57 +1,71 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { getBrowserLocale, SUPPORT_LOCALES, setI18nLanguage, i18n } from '@/i18n'
 import HomeView from '../views/HomeView.vue'
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
+const publicRoutes = [
     {
-      path: '/',
+      path: '',
       name: 'home',
       meta: { layout: 'public' },
       component: HomeView,
     },
     {
-      path: '/shop',
+      path: 'shop',
       name: 'shop',
       meta: { layout: 'public' },
       component: () => import('../views/ShopView.vue'),
     },
     {
-      path: '/shop/:id',
+      path: 'shop/:slug',
       name: 'product',
       meta: { layout: 'public' },
       component: () => import('../views/ProductView.vue'),
     },
     {
-      path: '/services',
+      path: 'services',
       name: 'services',
       meta: { layout: 'public' },
       component: () => import('../views/ServicesView.vue'),
     },
     {
-      path: '/cart',
+      path: 'cart',
       name: 'cart',
       meta: { layout: 'public' },
       component: () => import('../views/CartView.vue'),
     },
     {
-      path: '/checkout',
+      path: 'checkout',
       name: 'checkout',
       meta: { layout: 'public' },
       component: () => import('../views/CheckoutView.vue'),
     },
     {
-      path: '/about',
+      path: 'about',
       name: 'about',
       meta: { layout: 'public' },
       component: () => import('../views/AboutView.vue'),
     },
     {
-      path: '/contact',
+      path: 'contact',
       name: 'contact',
       meta: { layout: 'public' },
       component: () => import('../views/ContactUsView.vue'),
+    }
+]
+
+export const routes = [
+    {
+      path: '/',
+      name: 'root-redirect',
+      redirect: () => {
+        return `/${getBrowserLocale()}`
+      }
+    },
+    {
+      path: '/:locale',
+      component: () => import('../layouts/LocaleWrapper.vue'),
+      children: publicRoutes
     },
     // Admin Routes
     {
@@ -132,35 +146,57 @@ const router = createRouter({
       meta: { layout: 'admin', requiresAuth: true, requireSuperAdmin: true },
       component: () => import('../views/admin/UsersView.vue'),
     },
-  ],
-  scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    } else {
-      return { top: 0, behavior: 'smooth' }
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      meta: { layout: 'public' },
+      beforeEnter: (to, from, next) => {
+        const parts = to.path.split('/')
+        if (parts[1] && !SUPPORT_LOCALES.includes(parts[1]) && parts[1] !== 'admin') {
+          // If a user navigates to /shop without locale, redirect to /en/shop
+          return next(`/${getBrowserLocale()}${to.fullPath}`)
+        }
+        next()
+      },
+      component: () => import('../views/NotFoundView.vue'),
     }
-  }
-})
+]
 
-router.beforeEach(async (to, from, next) => {
-  if (to.meta.requiresAuth || to.path.startsWith('/admin') && to.path !== '/admin/login') {
-    const authStore = useAuthStore()
-    
-    await authStore.checkAuth()
-    
-    if (!authStore.user) {
-      next({ name: 'admin-login' })
-    } else if (authStore.role !== 'admin' && authStore.role !== 'super_admin') {
-      await authStore.signOut()
-      next({ name: 'admin-login' })
-    } else if (to.meta.requireSuperAdmin && authStore.role !== 'super_admin') {
-      next({ name: 'admin-dashboard' }) // Redirect non-super-admins back to dashboard
+export const scrollBehavior = (to, from, savedPosition) => {
+  if (savedPosition) {
+    return savedPosition
+  } else {
+    return { top: 0, behavior: 'smooth' }
+  }
+}
+
+export function setupRouterGuards(router, isClient) {
+  router.beforeEach(async (to, from, next) => {
+    // Handle Locale
+    if (to.params.locale && SUPPORT_LOCALES.includes(to.params.locale)) {
+      await setI18nLanguage(i18n, to.params.locale)
+    }
+
+    // Only check auth on the client side
+    if (!isClient) return next()
+
+    if (to.meta.requiresAuth || to.path.startsWith('/admin') && to.path !== '/admin/login') {
+      const authStore = useAuthStore()
+      
+      await authStore.checkAuth()
+      
+      if (!authStore.user) {
+        next({ name: 'admin-login' })
+      } else if (authStore.role !== 'admin' && authStore.role !== 'super_admin') {
+        await authStore.signOut()
+        next({ name: 'admin-login' })
+      } else if (to.meta.requireSuperAdmin && authStore.role !== 'super_admin') {
+        next({ name: 'admin-dashboard' }) // Redirect non-super-admins back to dashboard
+      } else {
+        next()
+      }
     } else {
       next()
     }
-  } else {
-    next()
-  }
-})
-
-export default router
+  })
+}

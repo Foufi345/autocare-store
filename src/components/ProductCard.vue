@@ -1,12 +1,13 @@
 <script setup>
 import { useCartStore } from '@/stores/cart'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue'
 import { cldUrl } from '@/lib/cloudinary'
 import { getLocalized } from '@/utils/localize'
 
 const router = useRouter()
+const route = useRoute()
 const { t, locale } = useI18n()
 
 const props = defineProps({
@@ -26,11 +27,11 @@ const cartStore = useCartStore()
 
 const addToCart = () => {
   cartStore.addToCart(props.product)
-  router.push('/cart')
+  router.push({ name: 'cart', params: { locale: route.params.locale } })
 }
 
 const goToProduct = () => {
-  router.push({ name: 'product', params: { id: props.product.id } })
+  router.push({ name: 'product', params: { slug: props.product.slug, locale: route.params.locale } })
 }
 
 const renderStars = (rating) => {
@@ -47,7 +48,7 @@ const renderStars = (rating) => {
     <!-- Product Image -->
     <div
       class="relative mb-4 bg-gray-100 dark:bg-dark-light rounded-lg h-48 flex items-center justify-center overflow-hidden">
-      <img :src="optimizedImage" :alt="localizedName" loading="lazy"
+      <img :src="optimizedImage" :alt="product.image_alt || localizedName" loading="lazy"
         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
 
       <!-- Quick View Badge -->

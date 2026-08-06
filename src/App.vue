@@ -13,7 +13,14 @@ const layout = computed(() => {
 
 <template>
   <component :is="layout">
-    <RouterView />
+    <RouterView v-slot="{ Component }">
+      <Suspense>
+        <component :is="Component" />
+        <template #fallback>
+          <div class="flex items-center justify-center min-h-screen text-4xl">⏳</div>
+        </template>
+      </Suspense>
+    </RouterView>
   </component>
   <FloatingWhatsApp v-if="route.meta.layout !== 'admin'" />
 </template>

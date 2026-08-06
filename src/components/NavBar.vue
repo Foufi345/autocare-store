@@ -56,8 +56,18 @@ const currentLanguage = computed(() => {
   return langs[locale.value] || langs.en
 })
 
+import { useRouter } from 'vue-router'
+const router = useRouter()
+
 const changeLanguage = async (lang) => {
-  await setI18nLanguage(i18n, lang)
+  if (route.params.locale) {
+    router.push({ ...route, params: { ...route.params, locale: lang } })
+  } else {
+    await setI18nLanguage(i18n, lang)
+    if (route.path === '/') {
+      router.push(`/${lang}`)
+    }
+  }
   languageMenuOpen.value = false
 }
 
@@ -66,7 +76,7 @@ const changeLanguage = async (lang) => {
 <template>
   <nav :class="[
     'fixed w-full top-0 z-50 transition-all duration-300',
-    isScrolled || uiStore.isMobileMenuOpen || route.path !== '/'
+    isScrolled || uiStore.isMobileMenuOpen || route.name !== 'home'
       ? 'bg-white/95 dark:bg-dark-lighter/95 backdrop-blur-lg border-b border-gray-200 dark:border-secondary-800 shadow-sm'
       : 'bg-transparent border-transparent'
   ]">
@@ -80,11 +90,11 @@ const changeLanguage = async (lang) => {
 
         <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
-          <RouterLink to="/" class="nav-link">{{ t('nav.home') }}</RouterLink>
-          <RouterLink to="/shop" class="nav-link">{{ t('nav.shop') }}</RouterLink>
-          <RouterLink to="/services" class="nav-link">{{ t('nav.services') }}</RouterLink>
-          <RouterLink to="/about" class="nav-link">{{ t('nav.about') }}</RouterLink>
-          <RouterLink to="/contact" class="nav-link">{{ t('nav.contact') }}</RouterLink>
+          <RouterLink :to="{ name: 'home', params: { locale } }" class="nav-link">{{ t('nav.home') }}</RouterLink>
+          <RouterLink :to="{ name: 'shop', params: { locale } }" class="nav-link">{{ t('nav.shop') }}</RouterLink>
+          <RouterLink :to="{ name: 'services', params: { locale } }" class="nav-link">{{ t('nav.services') }}</RouterLink>
+          <RouterLink :to="{ name: 'about', params: { locale } }" class="nav-link">{{ t('nav.about') }}</RouterLink>
+          <RouterLink :to="{ name: 'contact', params: { locale } }" class="nav-link">{{ t('nav.contact') }}</RouterLink>
           
           <!-- Theme Toggle -->
           <button 
@@ -151,7 +161,7 @@ const changeLanguage = async (lang) => {
           </div>
           
           <!-- Cart Icon -->
-          <RouterLink to="/cart" class="relative">
+          <RouterLink :to="{ name: 'cart', params: { locale } }" class="relative">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600 dark:text-gray-300 hover:text-primary transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
@@ -180,11 +190,11 @@ const changeLanguage = async (lang) => {
         leave-to-class="opacity-0 -translate-y-4"
       >
         <div v-if="uiStore.isMobileMenuOpen" class="md:hidden mt-4 pb-4 space-y-3">
-          <RouterLink to="/" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.home') }}</RouterLink>
-          <RouterLink to="/shop" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.shop') }}</RouterLink>
-          <RouterLink to="/services" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.services') }}</RouterLink>
-          <RouterLink to="/about" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.about') }}</RouterLink>
-          <RouterLink to="/contact" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.contact') }}</RouterLink>
+          <RouterLink :to="{ name: 'home', params: { locale } }" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.home') }}</RouterLink>
+          <RouterLink :to="{ name: 'shop', params: { locale } }" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.shop') }}</RouterLink>
+          <RouterLink :to="{ name: 'services', params: { locale } }" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.services') }}</RouterLink>
+          <RouterLink :to="{ name: 'about', params: { locale } }" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.about') }}</RouterLink>
+          <RouterLink :to="{ name: 'contact', params: { locale } }" class="block nav-link" @click="toggleMobileMenu">{{ t('nav.contact') }}</RouterLink>
           
           <!-- Mobile Theme & Language Toggle -->
           <div class="flex items-center space-x-4 rtl:space-x-reverse pt-4 border-t border-gray-200 dark:border-secondary-800">
@@ -220,7 +230,7 @@ const changeLanguage = async (lang) => {
             </div>
           </div>
           
-          <RouterLink to="/cart" class="block nav-link flex items-center" @click="toggleMobileMenu">
+          <RouterLink :to="{ name: 'cart', params: { locale } }" class="block nav-link flex items-center" @click="toggleMobileMenu">
             {{ t('nav.cart') }}
             <span v-if="cartStore.itemCount > 0" class="ms-2 bg-primary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
               {{ cartStore.itemCount }}

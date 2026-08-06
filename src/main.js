@@ -1,20 +1,39 @@
 import './assets/main.css'
 
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import { createPinia } from 'pinia'
 
 import App from './App.vue'
-import router from './router'
+import { routes, scrollBehavior, setupRouterGuards } from './router'
 import { i18n, setI18nLanguage, getBrowserLocale } from './i18n'
 import { MotionPlugin } from '@vueuse/motion'
+import { createHead } from '@vueuse/head'
 
-const app = createApp(App)
+export const createApp = ViteSSG(
+  App,
+  { 
+    routes, 
+    scrollBehavior,
+    base: import.meta.env.BASE_URL 
+  },
+  (context) => {
+    const { app, router, routes, isClient, initialState, head } = context
+    const pinia = createPinia()
+    app.use(pinia)
 
-app.use(createPinia())
-app.use(router)
-app.use(i18n)
-app.use(MotionPlugin)
+    if (!head) {
+      const headObj = createHead()
+      app.use(headObj)
+      context.head = headObj
+    }
 
-setI18nLanguage(i18n, getBrowserLocale()).then(() => {
-  app.mount('#app')
-})
+    app.use(i18n)
+    app.use(MotionPlugin)
+
+    setupRouterGuards(router, isClient)
+
+    // Set initial language
+    setI18nLanguage(i18n, getBrowserLocale())
+  },
+  { rootContainer: '#app', useHead: true }
+)

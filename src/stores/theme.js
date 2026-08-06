@@ -3,12 +3,17 @@ import { ref, watch } from 'vue'
 
 export const useThemeStore = defineStore('theme', () => {
       // Initialize from localStorage or default to dark
-      const isDark = ref(localStorage.getItem('theme') === 'light' ? false : true)
+      const isClient = typeof window !== 'undefined'
+      const isDark = ref(isClient ? (localStorage.getItem('theme') === 'light' ? false : true) : true)
 
       // Watch for changes and update localStorage + html class
       watch(isDark, (newValue) => {
-            localStorage.setItem('theme', newValue ? 'dark' : 'light')
-            updateThemeClass(newValue)
+            if (isClient) {
+                  localStorage.setItem('theme', newValue ? 'dark' : 'light')
+            }
+            if (isClient && document) {
+                  updateThemeClass(newValue)
+            }
       }, { immediate: true })
 
       function updateThemeClass(dark) {

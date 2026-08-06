@@ -12,6 +12,28 @@
     "contact": "Contact",
     "cart": "Cart"
   },
+  "seo": {
+    "home": {
+      "title": "Yacine Lubrifiants | Engine Oil Change & Auto Accessories in Blida",
+      "description": "Your trusted specialist for rapid engine oil changes, premium lubricants, and high-quality auto accessories in Blida, Algeria."
+    },
+    "shop": {
+      "title": "Shop Engine Oils, Filters & Auto Accessories | Yacine Lubrifiants",
+      "description": "Browse our selection of premium engine oils, reliable spare parts, batteries, and auto accessories. Competitive prices and guaranteed quality."
+    },
+    "services": {
+      "title": "Auto Services & Oil Change Packages in Blida | Yacine Lubrifiants",
+      "description": "Book your express oil change or full engine checkup. We provide fast, professional auto services to keep your vehicle running smoothly."
+    },
+    "about": {
+      "title": "About Yacine Lubrifiants | Our Story & Expertise",
+      "description": "Learn more about Yacine Lubrifiants. We have been providing top-tier auto maintenance and accessories to drivers in Blida with unmatched expertise."
+    },
+    "contact": {
+      "title": "Contact Us | Yacine Lubrifiants Blida",
+      "description": "Get in touch with Yacine Lubrifiants for inquiries, bookings, or support. Visit our store in Blida or contact us online."
+    }
+  },
   "hero": {
     "welcome": "Welcome to",
     "subtitle": "Your one-stop destination for",
@@ -298,9 +320,30 @@
     "closed": "Closed",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "terms": "Terms of Service",
+    "serviceArea": "Service Area",
+    "serviceAreaText": "Serving Bouinan, Blida, and surrounding areas.",
+    "leaveReview": "Leave us a review on Google"
   },
   "common": {
     "required": "*"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about our services and products.",
+    "items": [
+      {
+        "q": "Do you install batteries on the spot?",
+        "a": "Yes, we offer free on-the-spot battery installation when you purchase a battery from our store in Blida."
+      },
+      {
+        "q": "How long does an oil change take?",
+        "a": "Our express oil change typically takes about 15-30 minutes depending on the vehicle and service package you choose."
+      },
+      {
+        "q": "Do I need an appointment for an oil change?",
+        "a": "While walk-ins are always welcome, we highly recommend booking an appointment online or calling us to skip the wait and get priority service."
+      }
+    ]
   }
 }

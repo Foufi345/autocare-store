@@ -91,7 +91,7 @@ const fetchProduct = async () => {
     if (product.product_images) {
       images.value = product.product_images
         .sort((a, b) => a.position - b.position)
-        .map(img => ({ ...img }))
+        .map(img => ({ ...img, alt_text: img.alt_text || '' }))
     }
   } catch (error) {
     console.error('Error fetching product:', error)
@@ -128,7 +128,8 @@ const addFilesToImages = (files) => {
       url,
       file,
       position: images.value.length,
-      progress: 0
+      progress: 0,
+      alt_text: ''
     })
   })
 }
@@ -211,7 +212,8 @@ const uploadImages = async (prodId) => {
         product_id: prodId,
         url: url,
         public_id: public_id,
-        position: img.position
+        position: img.position,
+        alt_text: img.alt_text || ''
       })
     } else {
       // Existing image, just update position if needed
@@ -220,7 +222,8 @@ const uploadImages = async (prodId) => {
         product_id: prodId,
         url: img.url,
         public_id: img.public_id,
-        position: img.position
+        position: img.position,
+        alt_text: img.alt_text || ''
       })
     }
   }
@@ -435,21 +438,26 @@ const submitForm = async () => {
                 @dragstart="dragImgStart(index)"
                 @dragover.prevent
                 @drop="dropImg(index)"
-                class="relative rounded-lg overflow-hidden border border-gray-200 dark:border-secondary-700 aspect-square group cursor-move"
+                class="relative rounded-lg overflow-hidden border border-gray-200 dark:border-secondary-700 flex flex-col group cursor-move bg-white dark:bg-dark"
               >
-                <img :src="img.url" class="object-cover w-full h-full" />
-                
-                <div v-if="index === 0" class="absolute top-0 start-0 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-br-lg">
-                  PRIMARY
-                </div>
+                <div class="relative w-full aspect-square">
+                  <img :src="img.url" class="object-cover w-full h-full" />
+                  
+                  <div v-if="index === 0" class="absolute top-0 start-0 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-br-lg z-10">
+                    PRIMARY
+                  </div>
 
-                <div v-if="img.file && img.progress > 0 && img.progress < 100" class="absolute bottom-0 start-0 end-0 h-1 bg-gray-200">
-                  <div class="h-full bg-primary transition-all duration-300" :style="`width: ${img.progress}%`"></div>
-                </div>
+                  <div v-if="img.file && img.progress > 0 && img.progress < 100" class="absolute bottom-0 start-0 end-0 h-1 bg-gray-200 z-10">
+                    <div class="h-full bg-primary transition-all duration-300" :style="`width: ${img.progress}%`"></div>
+                  </div>
 
-                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center gap-2">
-                  <button type="button" @click.prevent="makePrimary(index)" v-if="index !== 0" class="text-white text-xs bg-gray-800/80 px-2 py-1 rounded hover:bg-gray-700">Make Primary</button>
-                  <button type="button" @click.prevent="removeImage(index)" class="text-white text-xs bg-red-600/80 px-2 py-1 rounded hover:bg-red-500">Delete</button>
+                  <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center gap-2 z-20">
+                    <button type="button" @click.prevent="makePrimary(index)" v-if="index !== 0" class="text-white text-xs bg-gray-800/80 px-2 py-1 rounded hover:bg-gray-700">Make Primary</button>
+                    <button type="button" @click.prevent="removeImage(index)" class="text-white text-xs bg-red-600/80 px-2 py-1 rounded hover:bg-red-500">Delete</button>
+                  </div>
+                </div>
+                <div class="p-2 border-t border-gray-200 dark:border-secondary-700">
+                  <input v-model="img.alt_text" type="text" placeholder="Alt Text (SEO)" class="input-field text-xs w-full py-1 px-2 mb-0" />
                 </div>
               </div>
             </div>

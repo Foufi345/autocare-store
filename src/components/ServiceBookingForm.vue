@@ -2,8 +2,10 @@
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { supabase } from '@/lib/supabase'
+import { useAnalytics } from '@/composables/useAnalytics'
 
 const { t } = useI18n()
+const { trackServiceBooking } = useAnalytics()
 
 const props = defineProps({
   selectedService: {
@@ -115,6 +117,8 @@ const submitBooking = async () => {
       .insert(bookingData)
 
     if (error) throw error
+    
+    trackServiceBooking(formData.value.service_id, formData.value.date)
 
     loading.value = false
     submitted.value = true

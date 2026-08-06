@@ -3,12 +3,14 @@ import { createI18n } from 'vue-i18n'
 export const SUPPORT_LOCALES = ['en', 'fr', 'ar']
 
 export function getBrowserLocale() {
-  const savedLocale = localStorage.getItem('locale')
-  if (savedLocale && SUPPORT_LOCALES.includes(savedLocale)) {
-    return savedLocale
+  if (typeof window !== 'undefined') {
+    const savedLocale = localStorage.getItem('locale')
+    if (savedLocale && SUPPORT_LOCALES.includes(savedLocale)) {
+      return savedLocale
+    }
   }
 
-  const navLangs = navigator.languages || [navigator.language || navigator.userLanguage]
+  const navLangs = typeof navigator !== 'undefined' ? (navigator.languages || [navigator.language || navigator.userLanguage]) : ['en']
   for (const lang of navLangs) {
     if (!lang) continue
     const langCode = lang.split('-')[0].toLowerCase()
@@ -37,12 +39,16 @@ export async function setI18nLanguage(i18nInstance, locale) {
     i18nInstance.global.locale.value = locale
   }
   
-  // Set HTML dir attribute for RTL
-  document.documentElement.setAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr')
-  document.documentElement.setAttribute('lang', locale)
+  if (typeof document !== 'undefined') {
+    // Set HTML dir attribute for RTL
+    document.documentElement.setAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr')
+    document.documentElement.setAttribute('lang', locale)
+  }
 
-  // Save to localStorage
-  localStorage.setItem('locale', locale)
+  if (typeof window !== 'undefined') {
+    // Save to localStorage
+    localStorage.setItem('locale', locale)
+  }
 
   // Fetch JSON if not loaded
   if (!i18nInstance.global.availableLocales.includes(locale)) {

@@ -1,25 +1,28 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useProductStore } from '@/stores/products'
 import { useCartStore } from '@/stores/cart'
 import { useI18n } from 'vue-i18n'
 import { cldUrl } from '@/lib/cloudinary'
 import { getLocalized } from '@/utils/localize'
+import { useHead } from '@unhead/vue'
+import { useJsonLd } from '@/composables/useJsonLd'
+import ProductCard from '@/components/ProductCard.vue'
 
 const route = useRoute()
 const router = useRouter()
 const { t, locale } = useI18n()
 const productStore = useProductStore()
 const cartStore = useCartStore()
+const { getProductSchema } = useJsonLd()
 
-const product = ref(null)
-const loading = ref(true)
+const product = ref(await productStore.getProductBySlug(route.params.slug))
 
-onMounted(async () => {
-      product.value = await productStore.getProductById(route.params.id)
-      loading.value = false
-})
+const relatedProducts = ref([])
+if (product.value && product.value.category_id) {
+  relatedProducts.value = await productStore.getRelatedProducts(product.value.category_id, product.value.id)
+}
 
 const optimizedImage = computed(() => {
       return product.value?.image ? cldUrl(product.value.image, { width: 800, crop: 'fit' }) : ''
@@ -28,10 +31,36 @@ const optimizedImage = computed(() => {
 const localizedName = computed(() => product.value ? getLocalized(product.value.name, locale.value) : '')
 const localizedDescription = computed(() => product.value ? getLocalized(product.value.description, locale.value) : '')
 
+useHead({
+  title: () => `${localizedName.value} - Yacine Lubrifiants`,
+  meta: [
+    { name: 'description', content: () => localizedDescription.value },
+    { property: 'og:title', content: () => localizedName.value },
+    { property: 'og:description', content: () => localizedDescription.value },
+    { property: 'og:image', content: () => optimizedImage.value },
+    { property: 'og:type', content: 'product' },
+    { name: 'twitter:card', content: 'summary_large_image' }
+  ],
+  link: [
+    { rel: 'canonical', href: () => `https://yacine-lubrifiants-webstore.vercel.app/shop/${route.params.slug}` }
+  ],
+  script: computed(() => {
+    const scripts = []
+    const schema = getProductSchema(product.value, locale.value)
+    if (schema) {
+      scripts.push({
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(schema)
+      })
+    }
+    return scripts
+  })
+})
+
 const addToCart = () => {
       if (product.value) {
             cartStore.addToCart(product.value)
-            router.push('/cart')
+            router.push({ name: 'cart', params: { locale: route.params.locale } })
       }
 }
 
@@ -47,13 +76,27 @@ const renderStars = (rating) => {
 <template>
       <div class="product-view py-12 bg-white dark:bg-dark min-h-screen">
             <div class="container mx-auto px-4">
-                  <div v-if="loading" class="text-center py-20">
-                        <span class="animate-spin text-4xl inline-block">⏳</span>
-                  </div>
-                  <div v-else-if="product" class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                  <!-- Breadcrumb -->
+                  <nav v-if="product" class="text-sm mb-6" aria-label="Breadcrumb">
+                        <ol class="list-none p-0 inline-flex">
+                              <li class="flex items-center">
+                                    <router-link :to="{ name: 'home', params: { locale: $i18n.locale } }" class="text-gray-500 hover:text-primary capitalize">{{ t('nav.home') }}</router-link>
+                                    <svg class="fill-current w-3 h-3 mx-3 text-gray-400 rtl:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg>
+                              </li>
+                              <li class="flex items-center">
+                                    <router-link :to="{ name: 'shop', params: { locale: $i18n.locale } }" class="text-gray-500 hover:text-primary capitalize">{{ t('nav.shop') }}</router-link>
+                                    <svg class="fill-current w-3 h-3 mx-3 text-gray-400 rtl:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg>
+                              </li>
+                              <li>
+                                    <span class="text-gray-900 dark:text-gray-100" aria-current="page">{{ localizedName }}</span>
+                              </li>
+                        </ol>
+                  </nav>
+
+                  <div v-if="product" class="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <!-- Product Image -->
                         <div class="bg-gray-100 dark:bg-dark-light rounded-lg p-8 flex items-center justify-center">
-                              <img v-if="optimizedImage" :src="optimizedImage" :alt="localizedName"
+                              <img v-if="optimizedImage" :src="optimizedImage" :alt="product.image_alt || localizedName"
                                     class="w-full h-auto object-cover rounded-lg shadow-lg" />
                               <div v-else class="text-6xl">📦</div>
                         </div>
@@ -119,6 +162,14 @@ const renderStars = (rating) => {
                                           <span>{{ t('product.id') }}: {{ product.id }}</span>
                                     </div>
                               </div>
+                        </div>
+                  </div>
+
+                  <!-- Related Products -->
+                  <div v-if="relatedProducts.length > 0" class="mt-20 border-t border-gray-200 dark:border-secondary-800 pt-12">
+                        <h2 class="text-3xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-8">{{ t('product.relatedProducts') || 'Related Products' }}</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                              <ProductCard v-for="related in relatedProducts" :key="related.id" :product="related" />
                         </div>
                   </div>
 

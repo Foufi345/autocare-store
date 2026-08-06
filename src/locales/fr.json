@@ -12,6 +12,28 @@
     "contact": "Contact",
     "cart": "Panier"
   },
+  "seo": {
+    "home": {
+      "title": "Yacine Lubrifiants | Vidange Huile Moteur & Accessoires Auto à Blida",
+      "description": "Votre spécialiste de confiance pour la vidange rapide, les lubrifiants de qualité et la vente d'accessoires automobiles à Blida, Algérie."
+    },
+    "shop": {
+      "title": "Boutique Huiles Moteur, Filtres & Pièces Auto | Yacine Lubrifiants",
+      "description": "Découvrez notre sélection d'huiles moteur premium, pièces de rechange, batteries et accessoires auto. Des prix compétitifs et une qualité garantie."
+    },
+    "services": {
+      "title": "Services Auto & Forfaits Vidange à Blida | Yacine Lubrifiants",
+      "description": "Réservez votre vidange express ou diagnostic moteur. Nous offrons des services rapides et professionnels pour l'entretien de votre véhicule."
+    },
+    "about": {
+      "title": "À Propos de Yacine Lubrifiants | Notre Histoire & Expertise",
+      "description": "Découvrez l'histoire de Yacine Lubrifiants. Nous offrons une expertise inégalée dans l'entretien automobile et la vente d'accessoires à Blida."
+    },
+    "contact": {
+      "title": "Contactez-nous | Yacine Lubrifiants Blida",
+      "description": "Contactez Yacine Lubrifiants pour toute question ou prise de rendez-vous. Visitez notre magasin à Blida ou contactez-nous en ligne."
+    }
+  },
   "hero": {
     "welcome": "Bienvenue chez",
     "subtitle": "Votre destination unique pour",
@@ -298,9 +320,30 @@
     "closed": "Fermé",
     "rights": "Tous droits réservés.",
     "privacy": "Politique de Confidentialité",
-    "terms": "Conditions d'Utilisation"
+    "terms": "Conditions d'Utilisation",
+    "serviceArea": "Zone de Service",
+    "serviceAreaText": "Au service de Bouinan, Blida et des régions environnantes.",
+    "leaveReview": "Laissez-nous un avis sur Google"
   },
   "common": {
     "required": "*"
+  },
+  "faq": {
+    "title": "Foire Aux Questions",
+    "subtitle": "Tout ce que vous devez savoir sur nos services et produits.",
+    "items": [
+      {
+        "q": "Installez-vous les batteries sur place ?",
+        "a": "Oui, nous proposons une installation gratuite sur place lors de l'achat d'une batterie dans notre magasin à Blida."
+      },
+      {
+        "q": "Combien de temps dure une vidange d'huile ?",
+        "a": "Notre vidange express prend généralement entre 15 et 30 minutes, selon le véhicule et le forfait choisi."
+      },
+      {
+        "q": "Dois-je prendre rendez-vous pour une vidange ?",
+        "a": "Bien que les clients sans rendez-vous soient toujours les bienvenus, nous vous recommandons fortement de réserver en ligne ou de nous appeler pour éviter l'attente et bénéficier d'un service prioritaire."
+      }
+    ]
   }
 }

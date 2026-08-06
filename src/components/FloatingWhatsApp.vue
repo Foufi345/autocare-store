@@ -2,16 +2,31 @@
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useUiStore } from '@/stores/ui'
+import { useSettingsStore } from '@/stores/settings'
 import { usePrefersReducedMotion } from '@/composables/useScrollReveal'
+import { useAnalytics } from '@/composables/useAnalytics'
 
 const { t } = useI18n()
 const uiStore = useUiStore()
 const isReducedMotion = usePrefersReducedMotion()
+const { trackWhatsappClick } = useAnalytics()
 
 const showTooltip = ref(false)
 
-const phoneNumber = '213791692130'
-const waLink = computed(() => `https://wa.me/${phoneNumber}?text=${encodeURIComponent(t('whatsapp.greeting'))}`)
+const settingsStore = useSettingsStore()
+const phoneNumber = computed(() => {
+  const phone = settingsStore.contactInfo?.phone || '0791692130'
+  const cleaned = phone.replace(/\D/g, '')
+  if (cleaned.startsWith('0')) {
+    return '213' + cleaned.substring(1)
+  }
+  if (!cleaned.startsWith('213')) {
+    return '213' + cleaned
+  }
+  return cleaned
+})
+
+const waLink = computed(() => `https://wa.me/${phoneNumber.value}?text=${encodeURIComponent(t('whatsapp.greeting'))}`)
 
 onMounted(() => {
   const tooltipShown = sessionStorage.getItem('waTooltipShown')
@@ -80,6 +95,7 @@ const dismissTooltip = () => {
       <!-- WhatsApp Button -->
       <a 
         :href="waLink"
+        @click="trackWhatsappClick"
         target="_blank"
         rel="noopener noreferrer"
         class="group relative flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-dark transition-all duration-300 ring-2 ring-primary ring-offset-2 dark:ring-offset-dark"

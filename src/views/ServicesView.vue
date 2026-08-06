@@ -3,27 +3,19 @@ import { ref, onMounted } from 'vue'
 import ServiceBookingForm from '@/components/ServiceBookingForm.vue'
 import { useI18n } from 'vue-i18n'
 import { supabase } from '@/lib/supabase'
+import { useSettingsStore } from '@/stores/settings'
 import IconBadge from '@/components/IconBadge.vue'
+import { useHead } from '@unhead/vue'
+import { useJsonLd } from '@/composables/useJsonLd'
+import { computed } from 'vue'
 
-const { t, tm } = useI18n()
+const { t, tm, locale } = useI18n()
+const { getServiceSchema } = useJsonLd()
 
 const services = ref([])
 const loading = ref(true)
 
-const siteSettings = ref({
-  contact_info: {
-    address: 'N29, Bouinan',
-    phone: '<span dir="ltr">0791692130</span>',
-    email: 'info@yacinelubrifiants.com'
-  },
-  map_location: {
-    embed_url: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d931.885070331275!2d2.98780076916304!3d36.5322886032777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f071cda9108ab%3A0xb1519efe056a27bf!2sN29%2C%20Bouinan!5e0!3m2!1sen!2sdz!4v1765672327188!5m2!1sen!2sdz'
-  },
-  business_hours: [
-    { label: 'Weekdays', value: '8:00 AM - 6:00 PM' },
-    { label: 'Friday', value: '9:00 AM - 11:00 AM' }
-  ]
-})
+const settingsStore = useSettingsStore()
 
 const fetchServicesAndSettings = async () => {
   loading.value = true
@@ -53,11 +45,7 @@ const fetchServicesAndSettings = async () => {
     }))
 
     if (settingsRes.data && settingsRes.data.length > 0) {
-      settingsRes.data.forEach(setting => {
-        if (setting.key === 'contact_info') siteSettings.value.contact_info = setting.value
-        if (setting.key === 'map_location') siteSettings.value.map_location = setting.value
-        if (setting.key === 'business_hours') siteSettings.value.business_hours = setting.value
-      })
+      settingsStore.fetchSettings() // Just trigger the global fetch to cache it
     }
 
   } catch (error) {
@@ -81,11 +69,45 @@ const selectService = (service) => {
     document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })
   }, 100)
 }
+
+useHead({
+  title: computed(() => t('seo.services.title')),
+  meta: [
+    { name: 'description', content: computed(() => t('seo.services.description')) },
+    { property: 'og:title', content: computed(() => t('seo.services.title')) },
+    { property: 'og:description', content: computed(() => t('seo.services.description')) },
+    { property: 'og:type', content: 'website' }
+  ],
+  script: computed(() => {
+    const scripts = []
+    const schema = getServiceSchema(services.value, locale.value)
+    if (schema) {
+      scripts.push({
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(schema)
+      })
+    }
+    return scripts
+  })
+})
 </script>
 
 <template>
   <div class="services-view py-12 bg-white dark:bg-dark min-h-screen">
     <div class="container mx-auto px-4">
+      <!-- Breadcrumb -->
+      <nav class="text-sm mb-6" aria-label="Breadcrumb">
+        <ol class="list-none p-0 inline-flex">
+          <li class="flex items-center">
+            <router-link :to="{ name: 'home', params: { locale: $i18n.locale } }" class="text-gray-500 hover:text-primary capitalize">{{ t('nav.home') }}</router-link>
+            <svg class="fill-current w-3 h-3 mx-3 text-gray-400 rtl:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg>
+          </li>
+          <li>
+            <span class="text-gray-900 dark:text-gray-100 capitalize" aria-current="page">{{ t('nav.services') }}</span>
+          </li>
+        </ol>
+      </nav>
+
       <!-- Header -->
       <div class="mb-12 text-center">
         <h1 class="text-5xl md:text-6xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-4">
@@ -164,23 +186,23 @@ const selectService = (service) => {
             <div class="space-y-3 text-gray-700 dark:text-gray-300 mb-4">
               <p class="flex items-start">
                 <span class="font-semibold text-gray-900 dark:text-gray-100 w-24">{{ t('services.address') }}:</span>
-                <span>{{ siteSettings.contact_info.address }}</span>
+                <span>{{ settingsStore.contactInfo?.address }}</span>
               </p>
               <p class="flex items-start">
                 <span class="font-semibold text-gray-900 dark:text-gray-100 w-24">{{ t('services.phone') }}:</span>
-                <a :href="'tel:' + siteSettings.contact_info.phone.replace(/\s/g, '')" class="hover:text-primary transition-colors duration-300">{{ siteSettings.contact_info.phone }}</a>
+                <a :href="'tel:' + settingsStore.contactInfo?.phone?.replace(/\s/g, '')" class="hover:text-primary transition-colors duration-300">{{ settingsStore.contactInfo?.phone }}</a>
               </p>
               <p class="flex items-start">
                 <span class="font-semibold text-gray-900 dark:text-gray-100 w-24">{{ t('services.email') }}:</span>
-                <a :href="'mailto:' + siteSettings.contact_info.email"
-                  class="hover:text-primary transition-colors duration-300">{{ siteSettings.contact_info.email }}</a>
+                <a :href="'mailto:' + settingsStore.contactInfo?.email"
+                  class="hover:text-primary transition-colors duration-300">{{ settingsStore.contactInfo?.email }}</a>
               </p>
             </div>
 
             <!-- Google Maps Embed -->
             <div class="mt-4 rounded-lg overflow-hidden border border-gray-200 dark:border-secondary-800 h-64">
-              <iframe
-                :src="siteSettings.map_location.embed_url"
+              <iframe v-if="settingsStore.mapLocation?.embed_url"
+                :src="settingsStore.mapLocation.embed_url"
                 width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
           </div>
@@ -196,7 +218,7 @@ const selectService = (service) => {
               {{ t('services.hours') }}
             </h3>
             <div class="space-y-3">
-              <div v-for="hour in siteSettings.business_hours" :key="hour.label" class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-secondary-800">
+              <div v-for="hour in settingsStore.businessHours" :key="hour.label" class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-secondary-800">
                 <span class="text-gray-700 dark:text-gray-300">{{ t('footer.' + hour.label.toLowerCase()) || hour.label }}</span>
                 <span class="font-semibold text-gray-900 dark:text-gray-100">{{ hour.value }}</span>
               </div>
@@ -209,6 +231,17 @@ const selectService = (service) => {
                   t('services.tipText') }}
               </p>
             </div>
+          </div>
+        </div>
+
+        <!-- Internal Linking Banner -->
+        <div class="mb-16 mt-8">
+          <div class="bg-gradient-to-r from-primary-900 to-primary-700 rounded-xl p-8 text-center text-white shadow-xl">
+            <h3 class="text-2xl md:text-3xl font-heading font-bold mb-4">Need high-quality parts for your service?</h3>
+            <p class="text-lg text-white/90 mb-6">Browse our shop for premium engine oils, reliable spare parts, and auto accessories.</p>
+            <router-link :to="{ name: 'shop', params: { locale: $i18n.locale } }" class="inline-block bg-white text-primary hover:bg-gray-100 font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105">
+              {{ t('nav.shop') }}
+            </router-link>
           </div>
         </div>
 

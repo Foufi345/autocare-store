@@ -4,8 +4,9 @@ import { useI18n } from 'vue-i18n'
 import { useSettingsStore } from '@/stores/settings'
 import { onMounted, computed } from 'vue'
 import { cldUrl } from '@/lib/cloudinary'
+import { useAnalytics } from '@/composables/useAnalytics'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const settings = useSettingsStore()
 
 onMounted(() => {
@@ -15,6 +16,8 @@ onMounted(() => {
 const optimizedLogo = computed(() => {
   return settings.logo?.url ? cldUrl(settings.logo.url, { height: 100, crop: 'fit' }) : null
 })
+
+const { trackGoogleReviewClick } = useAnalytics()
 </script>
 
 <template>
@@ -23,7 +26,7 @@ const optimizedLogo = computed(() => {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <!-- Brand -->
         <div class="lg:col-span-1">
-          <RouterLink to="/" class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
+          <RouterLink :to="{ name: 'home', params: { locale } }" class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
             <img v-if="optimizedLogo" :src="optimizedLogo" alt="Yacine Lubrifiants" class="h-10 w-auto" loading="lazy" />
             <img v-else src="@/assets/logo-yacine.svg" alt="Yacine Lubrifiants" class="h-10 w-auto" loading="lazy" />
           </RouterLink>
@@ -43,6 +46,13 @@ const optimizedLogo = computed(() => {
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.97v7.2c0 1.73-.42 3.47-1.32 4.95-1.47 2.45-4.14 3.98-7.01 3.94-2.58-.02-5.06-1.12-6.71-3.09-1.78-2.12-2.39-5.07-1.62-7.76.77-2.69 2.84-4.83 5.51-5.6 1.48-.43 3.06-.41 4.54.04V12.7c-1.07-.37-2.28-.27-3.26.29-.98.56-1.66 1.55-1.84 2.66-.23 1.42.27 2.89 1.3 3.82.95.87 2.3 1.25 3.56.97 1.26-.28 2.3-1.22 2.7-2.43.23-.71.28-1.48.28-2.23V.02z"/></svg>
             </a>
           </div>
+          
+          <div class="mt-4">
+            <a href="https://g.page/r/your-google-review-link" @click="trackGoogleReviewClick" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">
+              <span class="text-yellow-400 me-2 text-lg">★★★★★</span>
+              {{ t('footer.leaveReview', 'Leave us a review on Google') }}
+            </a>
+          </div>
         </div>
 
         <!-- Quick Links -->
@@ -50,27 +60,27 @@ const optimizedLogo = computed(() => {
           <h3 class="text-lg font-heading font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ t('footer.quickLinks') }}</h3>
           <ul class="space-y-3">
             <li>
-              <RouterLink to="/" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
+              <RouterLink :to="{ name: 'home', params: { locale } }" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
                 {{ t('nav.home') }}
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/shop" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
+              <RouterLink :to="{ name: 'shop', params: { locale } }" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
                 {{ t('nav.shop') }}
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/services" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
+              <RouterLink :to="{ name: 'services', params: { locale } }" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
                 {{ t('nav.services') }}
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/about" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
+              <RouterLink :to="{ name: 'about', params: { locale } }" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
                 {{ t('nav.about') }}
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/contact" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
+              <RouterLink :to="{ name: 'contact', params: { locale } }" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">
                 {{ t('nav.contact') }}
               </RouterLink>
             </li>
@@ -101,6 +111,19 @@ const optimizedLogo = computed(() => {
               <a :href="'mailto:' + settings.contactInfo.email" class="hover:text-primary transition-colors duration-300">{{ settings.contactInfo.email }}</a>
             </li>
           </ul>
+
+          <!-- Service Area -->
+          <div class="mt-6 pt-4 border-t border-gray-200/50 dark:border-secondary-800/50">
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2 flex items-center">
+              <svg class="h-4 w-4 text-primary me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {{ t('footer.serviceArea') }}
+            </h4>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              {{ t('footer.serviceAreaText') }}
+            </p>
+          </div>
         </div>
 
         <!-- Opening Hours -->

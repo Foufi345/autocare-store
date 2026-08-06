@@ -132,11 +132,11 @@ const removeItem = (productId) => {
               </div>
             </div>
 
-            <RouterLink to="/checkout" class="btn-primary w-full mb-4 text-center block">
+            <RouterLink :to="{ name: 'checkout', params: { locale: $route.params.locale } }" class="btn-primary w-full mb-4 text-center block">
               {{ t('cart.checkout') }}
             </RouterLink>
 
-            <RouterLink to="/shop" class="btn-secondary w-full text-center block">
+            <RouterLink :to="{ name: 'shop', params: { locale: $route.params.locale } }" class="btn-secondary w-full text-center block">
               {{ t('cart.continueShopping') }}
             </RouterLink>
 
@@ -161,7 +161,7 @@ const removeItem = (productId) => {
         <div class="text-8xl mb-6">🛒</div>
         <h2 class="text-3xl font-heading font-bold text-gray-900 dark:text-white mb-4">{{ t('cart.empty') }}</h2>
         <p class="text-gray-600 dark:text-gray-400 mb-8 text-lg">{{ t('cart.emptyDesc') }}</p>
-        <RouterLink to="/shop" class="btn-primary">
+        <RouterLink :to="{ name: 'shop', params: { locale: $route.params.locale } }" class="btn-primary">
           {{ t('cart.startShopping') }}
         </RouterLink>
       </div>

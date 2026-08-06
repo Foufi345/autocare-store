@@ -1,16 +1,19 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { useI18n } from 'vue-i18n'
 import wilayasData from '@/Wilaya-Of-Algeria-master/Wilaya_Of_Algeria.json'
 import communesData from '@/Wilaya-Of-Algeria-master/Commune_Of_Algeria.json'
 import { supabase } from '@/lib/supabase'
 import { getLocalized } from '@/utils/localize'
+import { useAnalytics } from '@/composables/useAnalytics'
 
 const router = useRouter()
+const route = useRoute()
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
+const { trackCheckout } = useAnalytics()
 
 const startOrder = ref(false)
 const loading = ref(false)
@@ -243,11 +246,14 @@ const submitOrder = async () => {
             orderRef.value = generatedOrderNumber
             startOrder.value = true
             
+            // Track conversion
+            trackCheckout(order.id, finalTotal.value)
+            
             // Clear cart
             cartStore.clearCart()
 
             setTimeout(() => {
-                  router.push('/')
+                  router.push({ name: 'home', params: { locale: route.params.locale || 'en' } })
             }, 8000)
 
       } catch (error) {

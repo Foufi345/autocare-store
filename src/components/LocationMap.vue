@@ -51,8 +51,8 @@ onMounted(() => {
 
         <!-- The iframe is completely omitted from DOM until shouldLoad is true -->
         <iframe
-          v-if="shouldLoad"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3205.952733674686!2d2.9623030107234225!3d36.53113468270632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f07839871245d%3A0xdbc946cbbf334f38!2sYacine%20lubrifiants!5e0!3m2!1sen!2sdz!4v1785356521576!5m2!1sen!2sdz"
+          v-if="shouldLoad && settings.mapLocation?.embed_url"
+          :src="settings.mapLocation.embed_url"
           width="100%" 
           height="100%" 
           style="border:0;" 
