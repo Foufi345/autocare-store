@@ -34,20 +34,14 @@ const goToProduct = () => {
   router.push({ name: 'product', params: { slug: props.product.slug, locale: route.params.locale } })
 }
 
-const renderStars = (rating) => {
-  const fullStars = Math.floor(rating)
-  const hasHalfStar = rating % 1 !== 0
-  let stars = '★'.repeat(fullStars)
-  if (hasHalfStar) stars += '½'
-  return stars
-}
+
 </script>
 
 <template>
-  <div @click="goToProduct" class="card group cursor-pointer hover:-translate-y-2 transition-all duration-300">
+  <div @click="goToProduct" class="card group cursor-pointer hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
     <!-- Product Image -->
     <div
-      class="relative mb-4 bg-gray-100 dark:bg-dark-light rounded-lg h-48 flex items-center justify-center overflow-hidden">
+      class="relative mb-4 bg-gray-100 dark:bg-dark-light rounded-lg h-48 flex items-center justify-center overflow-hidden shrink-0">
       <img :src="optimizedImage" :alt="product.image_alt || localizedName" loading="lazy"
         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
 
@@ -58,30 +52,24 @@ const renderStars = (rating) => {
     </div>
 
     <!-- Product Info -->
-    <div class="space-y-3">
+    <div class="flex flex-col flex-grow">
       <!-- Category -->
-      <div class="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider">
+      <div class="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider mb-1">
         {{ product.category }}
       </div>
 
       <!-- Name -->
       <h3
-        class="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-primary transition-colors duration-300">
+        class="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-primary transition-colors duration-300 mb-4 line-clamp-2">
         {{ localizedName }}
       </h3>
 
-      <!-- Rating -->
-      <div class="flex items-center space-x-2 rtl:space-x-reverse">
-        <div class="text-yellow-400">
-          {{ renderStars(product.rating) }}
-        </div>
-        <span class="text-sm text-gray-500 dark:text-gray-400">({{ product.reviews }})</span>
-      </div>
+
 
       <!-- Price and Cart -->
-      <div class="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-secondary-800">
+      <div class="mt-auto flex items-center justify-between pt-3 border-t border-gray-200 dark:border-secondary-800">
         <div class="text-2xl font-bold text-primary">
-          <span dir="ltr">{{ product.price.toFixed(2) }} DA</span>
+          <span dir="ltr">{{ product.price }} DA</span>
         </div>
 
         <button @click.stop="addToCart"

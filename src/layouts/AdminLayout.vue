@@ -53,7 +53,6 @@ const handleLogout = async () => {
         <!-- Logo Area -->
         <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-secondary-800">
           <RouterLink to="/admin" class="flex items-center space-x-2 rtl:space-x-reverse">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span class="text-xl font-heading font-bold text-gray-900 dark:text-gray-100">Yacine Admin</span>
           </RouterLink>
         </div>
@@ -101,7 +100,6 @@ const handleLogout = async () => {
           </button>
 
           <div class="flex items-center space-x-3 rtl:space-x-reverse border-s border-gray-200 dark:border-secondary-800 ps-4">
-            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ authStore.user?.email }}</span>
             <div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
               {{ authStore.user?.email?.charAt(0).toUpperCase() || 'A' }}
             </div>

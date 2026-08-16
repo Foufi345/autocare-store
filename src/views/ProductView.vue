@@ -64,13 +64,7 @@ const addToCart = () => {
       }
 }
 
-const renderStars = (rating) => {
-      const fullStars = Math.floor(rating)
-      const hasHalfStar = rating % 1 !== 0
-      let stars = '★'.repeat(fullStars)
-      if (hasHalfStar) stars += '½'
-      return stars
-}
+
 </script>
 
 <template>
@@ -110,13 +104,7 @@ const renderStars = (rating) => {
                                           class="text-4xl font-heading font-bold text-gray-900 dark:text-gray-100 mt-2 mb-4">
                                           {{ localizedName }}</h1>
 
-                                    <div class="flex items-center space-x-4 rtl:space-x-reverse mb-4">
-                                          <div class="text-yellow-400 text-xl">
-                                                {{ renderStars(product.rating) }}
-                                          </div>
-                                          <span class="text-gray-600 dark:text-gray-400">({{ product.reviews }}
-                                                {{ t('product.reviews') }})</span>
-                                    </div>
+
 
                                     <div class="text-3xl font-bold text-primary mb-6">
                                           <span dir="ltr">{{ product.price.toFixed(2) }} DA</span>

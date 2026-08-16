@@ -6,6 +6,9 @@ import { useI18n } from 'vue-i18n'
 import { supabase } from '@/lib/supabase'
 import { useHead } from '@unhead/vue'
 
+const { t } = useI18n()
+const cartStore = useCartStore()
+
 useHead({
   title: () => t('seo.shop.title'),
   meta: [
@@ -18,9 +21,6 @@ useHead({
     { rel: 'canonical', href: 'https://yacine-lubrifiants-webstore.vercel.app/shop' }
   ]
 })
-
-const { t } = useI18n()
-const cartStore = useCartStore()
 
 // Filters
 const searchQuery = ref('')

@@ -25,11 +25,10 @@ onMounted(async () => {
     const firstOfMonth = new Date(today.getFullYear(), today.getMonth(), 1)
     
     // Revenue and Orders
-    // We fetch all orders for the month and calculate today and month locally to avoid multiple complex queries
+    // We fetch all orders to calculate total revenue
     const { data: monthOrders, error: ordersError } = await supabase
       .from('orders')
-      .select('created_at, total, status')
-      .gte('created_at', firstOfMonth.toISOString())
+      .select('created_at, updated_at, total, status')
       
     if (ordersError) throw ordersError
 
@@ -39,8 +38,9 @@ onMounted(async () => {
     let rMonth = 0
     
     monthOrders.forEach(order => {
-      const isToday = new Date(order.created_at) >= today
-      if (order.status !== 'cancelled') {
+      const orderDate = new Date(order.updated_at || order.created_at)
+      const isToday = orderDate >= today
+      if (order.status === 'delivered') {
         oMonth++
         rMonth += order.total
         if (isToday) {
@@ -49,6 +49,34 @@ onMounted(async () => {
         }
       }
     })
+
+    const { data: packages } = await supabase.from('service_packages').select('id, price')
+    const packagePrices = {}
+    if (packages) {
+      packages.forEach(p => {
+        packagePrices[p.id] = p.price
+      })
+    }
+
+    const { data: monthBookings, error: bookingsError } = await supabase
+      .from('bookings')
+      .select('created_at, status, service_package_id')
+      
+    if (!bookingsError && monthBookings) {
+      monthBookings.forEach(booking => {
+        const bookingDate = new Date(booking.created_at)
+        const isToday = bookingDate >= today
+        if (booking.status === 'completed') {
+          const price = packagePrices[booking.service_package_id] || 0
+          oMonth++
+          rMonth += price
+          if (isToday) {
+            oToday++
+            rToday += price
+          }
+        }
+      })
+    }
 
     stats.value.ordersToday = oToday
     stats.value.revenueToday = rToday
@@ -120,9 +148,9 @@ onMounted(async () => {
       </div>
       
       <div class="bg-white dark:bg-dark-lighter p-6 rounded-lg shadow-sm border border-gray-200 dark:border-secondary-800">
-        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Monthly Revenue</h3>
+        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Revenue</h3>
         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100"><span dir="ltr">{{ stats.revenueMonth.toLocaleString() }} DA</span></p>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ stats.ordersMonth }} orders this month</p>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ stats.ordersMonth }} total orders</p>
       </div>
       
       <div class="bg-white dark:bg-dark-lighter p-6 rounded-lg shadow-sm border border-gray-200 dark:border-secondary-800">
@@ -162,7 +190,7 @@ onMounted(async () => {
                 <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">{{ order.customer_name }}</td>
                 <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400"><span dir="ltr">{{ order.total.toLocaleString() }} DA</span></td>
                 <td class="px-6 py-4">
-                  <span :class="{'bg-green-100 text-green-800': order.status === 'completed', 'bg-yellow-100 text-yellow-800': order.status === 'pending', 'bg-red-100 text-red-800': order.status === 'cancelled'}" class="px-2 py-1 text-xs font-semibold rounded-full capitalize">
+                  <span :class="{'bg-green-100 text-green-800': order.status === 'delivered', 'bg-yellow-100 text-yellow-800': order.status === 'pending', 'bg-red-100 text-red-800': order.status === 'cancelled'}" class="px-2 py-1 text-xs font-semibold rounded-full capitalize">
                     {{ order.status }}
                   </span>
                 </td>
