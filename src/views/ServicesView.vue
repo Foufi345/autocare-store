@@ -122,50 +122,54 @@ useHead({
 
       <template v-else>
         <!-- Services Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          <div v-for="service in services" :key="service.id" class="card group cursor-pointer hover:-translate-y-2 flex flex-col items-center"
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 items-stretch">
+          <div v-for="service in services" :key="service.id"
+            class="card group cursor-pointer hover:-translate-y-2 flex flex-col"
             @click="selectService(service)">
-            <div class="text-center w-full">
-              <div class="mb-6 flex justify-center">
-                <IconBadge size="lg">
-                  <span v-html="service.icon" class="w-full h-full flex items-center justify-center"></span>
-                </IconBadge>
-              </div>
-              <h3
-                class="text-2xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-primary transition-colors duration-300">
-                {{ service.name }}
-              </h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">{{ service.description }}</p>
 
-              <!-- Features -->
-              <ul v-if="service.features.length > 0" class="space-y-2 mb-6 text-start">
-                <li v-for="(feature, index) in service.features" :key="index"
-                  class="flex items-center text-gray-700 dark:text-gray-300">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary me-2 flex-shrink-0" fill="none"
-                    viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  {{ feature }}
-                </li>
-              </ul>
-
-              <!-- Price & Duration -->
-              <div class="border-t border-gray-200 dark:border-secondary-800 pt-4 mb-4">
-                <div class="flex justify-between items-center mb-2">
-                  <span class="text-gray-600 dark:text-gray-400">{{ t('services.duration') }}:</span>
-                  <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ service.duration_minutes }} minutes</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-gray-600 dark:text-gray-400">{{ t('services.price') }}:</span>
-                  <span class="text-3xl font-bold text-primary"><span dir="ltr">{{ service.price }} DA</span></span>
-                </div>
-              </div>
-
-              <!-- Book Button -->
-              <button class="btn-primary w-full">
-                {{ t('services.bookNow') }}
-              </button>
+            <!-- Icon -->
+            <div class="mb-6 flex justify-center">
+              <IconBadge size="lg">
+                <span v-html="service.icon" class="w-full h-full flex items-center justify-center"></span>
+              </IconBadge>
             </div>
+
+            <!-- Name -->
+            <h3 class="text-2xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-2 text-center group-hover:text-primary transition-colors duration-300">
+              {{ service.name }}
+            </h3>
+
+            <!-- Description — grows to fill space, pushing button down -->
+            <p class="text-gray-600 dark:text-gray-400 mb-4 text-center flex-1">{{ service.description }}</p>
+
+            <!-- Features -->
+            <ul v-if="service.features.length > 0" class="space-y-2 mb-6 text-start">
+              <li v-for="(feature, index) in service.features" :key="index"
+                class="flex items-center text-gray-700 dark:text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary me-2 flex-shrink-0" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {{ feature }}
+              </li>
+            </ul>
+
+            <!-- Price & Duration -->
+            <div class="border-t border-gray-200 dark:border-secondary-800 pt-4 mb-4">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-600 dark:text-gray-400">{{ t('services.duration') }}:</span>
+                <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ service.duration_minutes }} minutes</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600 dark:text-gray-400">{{ t('services.price') }}:</span>
+                <span class="text-3xl font-bold text-primary"><span dir="ltr">{{ service.price }} DA</span></span>
+              </div>
+            </div>
+
+            <!-- Book Button — always at the bottom -->
+            <button class="btn-primary w-full mt-auto">
+              {{ t('services.bookNow') }}
+            </button>
           </div>
         </div>
 

@@ -61,7 +61,7 @@ export const useAuthStore = defineStore('auth', () => {
       .single()
       
     if (profileError || (profile?.role !== 'admin' && profile?.role !== 'super_admin')) {
-      await signOut() // Unauthorized
+      await signOut()
       throw new Error('Unauthorized. Admin access required.')
     }
     

@@ -5,7 +5,8 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE TABLE profiles (
   id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   full_name text,
-  role text NOT NULL DEFAULT 'admin' CHECK (role IN ('admin','super_admin')),
+  role text NOT NULL DEFAULT 'admin' CHECK (role IN ('customer', 'admin', 'super_admin')),
+  is_admin boolean GENERATED ALWAYS AS (role IN ('admin', 'super_admin')) STORED,
   created_at timestamptz DEFAULT now()
 );
 
@@ -175,9 +176,33 @@ ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE promo_codes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 
+-- Grant schema + table access to Supabase roles
+-- (Required BEFORE RLS policies are evaluated — without these GRANTs, all queries return "permission denied")
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+GRANT SELECT ON public.profiles TO authenticated;
+GRANT UPDATE ON public.profiles TO authenticated;
+
+GRANT SELECT ON public.categories TO anon, authenticated;
+GRANT SELECT ON public.products TO anon, authenticated;
+GRANT SELECT ON public.product_images TO anon, authenticated;
+GRANT SELECT ON public.service_packages TO anon, authenticated;
+GRANT SELECT ON public.promo_codes TO authenticated;
+GRANT SELECT ON public.site_settings TO anon, authenticated;
+
+GRANT SELECT, INSERT, UPDATE ON public.orders TO authenticated, anon;
+GRANT SELECT, INSERT ON public.order_items TO authenticated, anon;
+GRANT SELECT, INSERT ON public.bookings TO authenticated, anon;
+
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+
 -- RLS Policies
 -- Profiles
-CREATE POLICY "Admins can view and edit profiles" ON profiles
+CREATE POLICY "Users can view own profile" ON profiles
+  FOR SELECT USING (auth.uid() = id);
+CREATE POLICY "Users can update own profile" ON profiles
+  FOR UPDATE USING (auth.uid() = id);
+CREATE POLICY "Admins can view and edit all profiles" ON profiles
   FOR ALL USING (is_admin());
 
 -- Categories

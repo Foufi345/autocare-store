@@ -44,43 +44,67 @@ The frontend interacts directly with the Supabase API. Data integrity and securi
 - npm or yarn
 - A Supabase Project (Create one for free at [supabase.com](https://supabase.com))
 
-### 1. Database Setup
+### 1. Database Setup (New Supabase Project)
 
-You need to provision your Supabase database using the included SQL migration.
+You can provision your new Supabase database either via the Supabase Dashboard SQL Editor or using the Supabase CLI.
 
-1. Open your Supabase Dashboard and go to the **SQL Editor**.
-2. Copy the contents of `supabase/migrations/20240724013009_initial_schema.sql`.
-3. Paste and run the SQL script. This will:
-   - Create all necessary tables (`products`, `orders`, `profiles`, etc.)
-   - Set up Row Level Security (RLS) policies
-   - Insert some initial seed data.
+#### Option A: Supabase Dashboard SQL Editor (Recommended & Fastest)
+1. Open your new Supabase Project Dashboard and navigate to the **SQL Editor** tab.
+2. Open and run the migrations in order:
+   - `supabase/migrations/20240724013009_initial_schema.sql` (Creates all tables, RLS policies, triggers, and functions)
+   - `supabase/migrations/20260724160200_add_cloudinary_support.sql` (Adds `public_id` column to `product_images`)
+3. *(Optional for testing)* Run `supabase/seed.sql` to populate temporary test data for verifying storefront and admin views end-to-end.
 
-### 2. Environment Variables
+#### Option B: Supabase CLI
+If using the Supabase CLI with your linked project:
+```bash
+npx supabase link --project-ref <YOUR_NEW_PROJECT_REF>
+npx supabase db push
+```
 
-Create a `.env.local` file in the root of the project by copying `.env.example`:
+### 2. Edge Functions Deployment
+
+Deploy the Cloudinary Edge Functions to your Supabase project:
+```bash
+npx supabase functions deploy cloudinary-sign --no-verify-jwt
+npx supabase functions deploy cloudinary-delete --no-verify-jwt
+```
+And set the required Cloudinary environment secret in your Supabase project:
+```bash
+npx supabase secrets set CLOUDINARY_API_SECRET=your_cloudinary_api_secret VITE_CLOUDINARY_API_KEY=your_cloudinary_api_key VITE_CLOUDINARY_CLOUD_NAME=da5mmg3su
+```
+
+### 3. Environment Variables Configuration
+
+Copy `.env.example` to `.env` (or `.env.local`):
 
 ```bash
-cp .env.example .env.local
+cp .env.example .env
 ```
 
-Fill in the variables with your Supabase project credentials (found in Project Settings -> API):
+Fill in the variables with your new Supabase project credentials (found in **Project Settings -> API** in the Supabase Dashboard):
 
 ```env
-VITE_SUPABASE_URL=your_project_url_here
-VITE_SUPABASE_ANON_KEY=your_anon_key_here
+# Supabase Configuration
+VITE_SUPABASE_URL=https://<your-new-project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<your-new-project-anon-key>
+
+# Cloudinary Configuration
+VITE_CLOUDINARY_CLOUD_NAME=da5mmg3su
+VITE_CLOUDINARY_UPLOAD_PRESET=yacine-autox-pictures
 ```
 
-**⚠️ IMPORTANT**: Never expose the Supabase `service_role` key in your frontend environment variables.
+**⚠️ IMPORTANT**: Never expose your Supabase `service_role` key in frontend environment variables.
 
-### 3. Installation
+### 4. Installation
 
-Install the project dependencies:
+Install project dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Running the Development Server
+### 5. Running the Development Server
 
 Start the Vite development server:
 
@@ -90,21 +114,16 @@ npm run dev
 
 The app will be available at `http://localhost:5173`.
 
-## Admin Dashboard
+## Admin Dashboard & First User Setup
 
 The Admin Dashboard is accessible at `/admin`.
 
-### Creating the First Admin
+### Creating the First Administrator
 
-Because the app strictly relies on RLS and avoids using the `service_role` key on the frontend, you cannot create the first administrator from the web UI.
-
-1. Go to your **Supabase Dashboard** -> **Authentication** -> **Users**.
-2. Click **Add User** -> **Invite User** (or manually create one).
-3. Once the user is created and they log in for the first time, a row is automatically generated in the `profiles` table.
-4. Go to the **Supabase Dashboard** -> **Table Editor** -> `profiles`.
-5. Find the user row and change their `role` from `customer` to `super_admin`.
-
-They can now log into `/admin` and fully manage the platform, including promoting other users.
+1. Open your **Supabase Dashboard** -> **Authentication** -> **Users**.
+2. Click **Add User** -> **Create User** or **Invite User** with your admin email and password.
+3. Once created, the database trigger `on_auth_user_created` automatically provisions a row with `super_admin` role in `public.profiles`.
+4. Log into `/admin` using your email and password.
 
 ## Project Structure
 
