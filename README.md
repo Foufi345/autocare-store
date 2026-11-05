@@ -1,6 +1,6 @@
-# Yacine Lubrifiants Webstore
+# Auto Care Webstore
 
-A modern, responsive e-commerce and booking platform for Yacine Lubrifiants, built with Vue 3, Vite, Tailwind CSS, Pinia, and Supabase.
+A modern, responsive e-commerce and booking platform for Auto Care, built with Vue 3, Vite, Tailwind CSS, Pinia, and Supabase.
 
 ## Features
 
@@ -13,7 +13,7 @@ A modern, responsive e-commerce and booking platform for Yacine Lubrifiants, bui
 
 ## Brand Guidelines
 
-The project was rebranded to **Yacine Lubrifiants** (formerly Yacine Autox), positioning as a premium auto parts, battery, and express oil-change shop.
+The project was rebranded to **Auto Care** (formerly Yacine Autox), positioning as a premium auto parts, battery, and express oil-change shop.
 
 - **Primary Color (Gold)**: `#FFB800` (Used for accents, buttons, glowing borders).
 - **Secondary Color (Silver)**: `#C0C0C0` (Used for secondary elements, extracted from the metallic silver logo).

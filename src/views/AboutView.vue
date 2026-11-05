@@ -22,9 +22,9 @@ const tagIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fil
 const awardIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.89"/></svg>`
 
 const team = computed(() => [
-  { name: 'Yacine', role: t('about.roles.founder'), photo: null, initials: 'Y' },
+  { name: 'Auto Care', role: t('about.roles.founder'), photo: null, initials: 'AC' },
   { name: 'Ayoub', role: t('about.roles.mechanic'), photo: null, initials: 'A' },
-  { name: 'Mehdi', role: t('about.roles.service'), photo: null, initials: 'M' },
+  { name: 'Nassim', role: t('about.roles.service'), photo: null, initials: 'N' },
 ])
 
 const values = computed(() => [
@@ -54,7 +54,7 @@ const values = computed(() => [
       <!-- Hero Section -->
       <div class="mb-16 text-center">
         <h1 class="text-5xl md:text-6xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-6">
-          {{ t('about.title') }} <span class="text-primary">Yacine Lubrifiants</span>
+          {{ t('about.title') }} <span class="text-primary">Auto Care</span>
         </h1>
         <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
           {{ t('about.subtitle') }}

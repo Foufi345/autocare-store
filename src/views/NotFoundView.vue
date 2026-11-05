@@ -18,7 +18,7 @@
 import { useHead } from '@unhead/vue'
 
 useHead({
-  title: 'Page Not Found - Yacine Lubrifiants',
+  title: 'Page Not Found - Auto Care',
   meta: [
     { name: 'description', content: 'The page you are looking for does not exist.' }
   ]

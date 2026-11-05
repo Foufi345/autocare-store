@@ -14,24 +14,24 @@
   },
   "seo": {
     "home": {
-      "title": "Yacine Lubrifiants | Engine Oil Change & Auto Accessories in Blida",
+      "title": "Auto Care | Engine Oil Change & Auto Accessories in Blida",
       "description": "Your trusted specialist for rapid engine oil changes, premium lubricants, and high-quality auto accessories in Blida, Algeria."
     },
     "shop": {
-      "title": "Shop Engine Oils, Filters & Auto Accessories | Yacine Lubrifiants",
+      "title": "Shop Engine Oils, Filters & Auto Accessories | Auto Care",
       "description": "Browse our selection of premium engine oils, reliable spare parts, batteries, and auto accessories. Competitive prices and guaranteed quality."
     },
     "services": {
-      "title": "Auto Services & Oil Change Packages in Blida | Yacine Lubrifiants",
+      "title": "Auto Services & Oil Change Packages in Blida | Auto Care",
       "description": "Book your express oil change or full engine checkup. We provide fast, professional auto services to keep your vehicle running smoothly."
     },
     "about": {
-      "title": "About Yacine Lubrifiants | Our Story & Expertise",
-      "description": "Learn more about Yacine Lubrifiants. We have been providing top-tier auto maintenance and accessories to drivers in Blida with unmatched expertise."
+      "title": "About Auto Care | Our Story & Expertise",
+      "description": "Learn more about Auto Care. We have been providing top-tier auto maintenance and accessories to drivers in Blida with unmatched expertise."
     },
     "contact": {
-      "title": "Contact Us | Yacine Lubrifiants Blida",
-      "description": "Get in touch with Yacine Lubrifiants for inquiries, bookings, or support. Visit our store in Blida or contact us online."
+      "title": "Contact Us | Auto Care Blida",
+      "description": "Get in touch with Auto Care for inquiries, bookings, or support. Visit our store in Blida or contact us online."
     }
   },
   "hero": {
@@ -51,7 +51,7 @@
   },
   "features": {
     "title": "Why Choose",
-    "brandName": "Yacine Lubrifiants?",
+    "brandName": "Auto Care?",
     "premium": {
       "title": "Premium Accessories",
       "desc": "High-quality parts and accessories for all vehicle makes and models"
@@ -246,10 +246,10 @@
     "team": "Meet Our",
     "teamTitle": "Team",
     "teamSubtitle": "The people who make it all happen",
-    "ready": "Ready to Experience the Yacine Lubrifiants Difference?",
+    "ready": "Ready to Experience the Auto Care Difference?",
     "readySubtitle": "Join thousands of satisfied customers who trust us with their vehicles",
     "storyText": {
-      "p1": "Founded in 2013, Yacine Lubrifiants started as a small garage with a big dream: to provide car enthusiasts and everyday drivers with access to premium automotive products and expert service they can trust.",
+      "p1": "Founded in 2013, Auto Care started as a small garage with a big dream: to provide car enthusiasts and everyday drivers with access to premium automotive products and expert service they can trust.",
       "p2": "Over the years, we've grown from a single-bay shop to a comprehensive automotive destination, serving thousands of satisfied customers. Our commitment to quality, fair pricing, and exceptional customer service has made us a trusted name in the community.",
       "p3": "Today, we offer an extensive range of accessories and professional maintenance services, all backed by our dedication to automotive excellence."
     },
@@ -322,7 +322,7 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "serviceArea": "Service Area",
-    "serviceAreaText": "Serving Bouinan, Blida, and surrounding areas.",
+    "serviceAreaText": "Serving industrial zone Algiers and surrounding areas.",
     "leaveReview": "Leave us a review on Google"
   },
   "common": {

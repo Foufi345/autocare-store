@@ -32,7 +32,7 @@ const localizedName = computed(() => product.value ? getLocalized(product.value.
 const localizedDescription = computed(() => product.value ? getLocalized(product.value.description, locale.value) : '')
 
 useHead({
-  title: () => `${localizedName.value} - Yacine Lubrifiants`,
+  title: () => `${localizedName.value} - Auto Care`,
   meta: [
     { name: 'description', content: () => localizedDescription.value },
     { property: 'og:title', content: () => localizedName.value },

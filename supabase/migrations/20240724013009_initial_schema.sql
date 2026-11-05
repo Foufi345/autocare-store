@@ -331,7 +331,7 @@ END $$;
 INSERT INTO service_packages (name, slug, description, price, duration_minutes, position, is_active) VALUES
 ('Basic Maintenance', 'basic-maintenance', 'Standard oil change, filter replacement, and fluid top-up.', 39.99, 30, 1, true),
 ('Synthetic Oil Change', 'synthetic-oil-change', 'Premium synthetic oil change with full system inspection.', 69.99, 30, 2, true),
-('Full Service & Inspection', 'full-service-and-inspection', 'Comprehensive service including engine diagnostic and brake check.', 129.99, 90, 3, true);
+('Full Service & Inspection', 'full-service-and-inspection', 'Comprehensive service including engine diagnostic and brake check.', 15000, 90, 3, true);
 
 -- 4. Sample Orders
 DO $$

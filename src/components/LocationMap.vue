@@ -35,9 +35,6 @@ onMounted(() => {
         <h2 class="text-3xl font-heading font-bold text-gray-900 dark:text-gray-100 mb-2">
           {{ t('services.location') || 'Our Location' }}
         </h2>
-        <p class="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-          {{ settings.contactInfo?.address }}
-        </p>
       </div>
       
       <div class="w-full h-80 md:h-[400px] rounded-2xl overflow-hidden relative shadow-lg border border-gray-200 dark:border-white/10 bg-gray-200 dark:bg-gray-800 flex items-center justify-center">

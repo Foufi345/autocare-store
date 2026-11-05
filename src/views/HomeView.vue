@@ -167,7 +167,7 @@ const animatedRating = useTransition(computed(() => baseStats.value.rating), {
               <h1 class="text-5xl md:text-7xl font-heading font-black text-gray-900 dark:text-white mb-6 leading-tight">
                 {{ t('hero.welcome') }}
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-400">
-                  Yacine Lubrifiants
+                  Auto Care
                 </span>
               </h1>
               <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">

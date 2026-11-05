@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TEST SEED DATA FOR YACINE LUBRIFIANTS WEBSTORE
+-- TEST SEED DATA FOR AUTO CARE WEBSTORE
 -- ==============================================================================
 
 -- 1. Categories
@@ -138,6 +138,7 @@ ON CONFLICT (code) DO NOTHING;
 
 -- 7. Site Settings Default Seed
 INSERT INTO site_settings (key, value) VALUES
-('general', '{"store_name":"Yacine Lubrifiants","phone":"+213 550 00 00 00","email":"contact@yacine-lubrifiants.dz","address":"Blida, Algérie","currency":"DZD"}'::jsonb),
-('business_hours', '{"saturday":{"open":"08:00","close":"18:00","closed":false},"sunday":{"open":"08:00","close":"18:00","closed":false},"monday":{"open":"08:00","close":"18:00","closed":false},"tuesday":{"open":"08:00","close":"18:00","closed":false},"wednesday":{"open":"08:00","close":"18:00","closed":false},"thursday":{"open":"08:00","close":"18:00","closed":false},"friday":{"open":"08:00","close":"12:00","closed":true}}'::jsonb)
+('general', '{"store_name":"Auto Care","phone":"+213 550 00 00 00","email":"contact@yacine-lubrifiants.dz","address":"Blida, Algérie","currency":"DZD"}'::jsonb),
+('business_hours', '{"saturday":{"open":"08:00","close":"18:00","closed":false},"sunday":{"open":"08:00","close":"18:00","closed":false},"monday":{"open":"08:00","close":"18:00","closed":false},"tuesday":{"open":"08:00","close":"18:00","closed":false},"wednesday":{"open":"08:00","close":"18:00","closed":false},"thursday":{"open":"08:00","close":"18:00","closed":false},"friday":{"open":"08:00","close":"12:00","closed":true}}'::jsonb),
+('map_location', '{"embed_url":"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.3538386162063!2d-0.05442278841468648!3d51.525069609295635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761dc41f8d728b%3A0x77dbf2d218986968!2sAutocare%20MOT%2C%20Tyres%20%26%20Service%20Centre!5e0!3m2!1sen!2sdz!4v1793343123423!5m2!1sen!2sdz"}'::jsonb)
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;

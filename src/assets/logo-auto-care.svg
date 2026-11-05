@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1756.853 832.273">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+      .cls-2{fill:url(#linear-gradient-2)}
+      .cls-3{fill:url(#linear-gradient-3)}
+      .cls-4{fill:url(#linear-gradient-4)}
+      .cls-5{fill:#ffb800}
+      .cls-6{fill:url(#linear-gradient-5)}
+      .cls-7{fill:url(#linear-gradient-6)}
+      .cls-8{fill:url(#linear-gradient-7)}
+      .cls-9{fill:url(#linear-gradient-8)}
+      .cls-10{fill:url(#linear-gradient-9)}
+      .cls-11{fill:url(#linear-gradient-10)}
+      .cls-12{fill:url(#linear-gradient-11);stroke:url(#linear-gradient-12);stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+      .cls-13{fill:url(#linear-gradient-13);stroke:url(#linear-gradient-14);stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+      .cls-14{fill:url(#linear-gradient-15);stroke:url(#linear-gradient-16);stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+      .cls-15{fill:url(#linear-gradient-17);stroke:url(#linear-gradient-18);stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="107.313" y1="754.973" x2="200.419" y2="940.486" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="331.129" y1="757.475" x2="404.494" y2="942.988" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="544.938" y1="756.183" x2="618.888" y2="938.695" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="741.887" y1="756.265" x2="823.7" y2="944.779" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="1103.473" y1="51.629" x2="1412.225" y2="565.268" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="813.647" y1="225.847" x2="1122.399" y2="739.483" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="791.838" y1="238.957" x2="1100.59" y2="752.594" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-8" x1="584.227" y1="868.993" x2="1079.423" y2="45.19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0154" stop-color="#e6e6ed"/>
+      <stop offset="0.1081" stop-color="#bbbac2"/>
+      <stop offset="0.1909" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6012" stop-color="#ebebf2"/>
+      <stop offset="0.7014" stop-color="#d0d0d6"/>
+      <stop offset="0.8017" stop-color="#bebec5"/>
+      <stop offset="0.9014" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-9" x1="813.945" y1="225.666" x2="1122.703" y2="739.304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a8a95"/>
+      <stop offset="0.041" stop-color="#9c9ba5"/>
+      <stop offset="0.1349" stop-color="#c6c4cc"/>
+      <stop offset="0.2066" stop-color="#e3e2e9"/>
+      <stop offset="0.2472" stop-color="#efeff8"/>
+      <stop offset="0.2649" stop-color="#e6e6ed"/>
+      <stop offset="0.3718" stop-color="#bbbac2"/>
+      <stop offset="0.4672" stop-color="#9f9ea8"/>
+      <stop offset="0.5469" stop-color="#908f9a"/>
+      <stop offset="0.6009" stop-color="#8a8a95"/>
+      <stop offset="0.6134" stop-color="#9f9ea8"/>
+      <stop offset="0.6295" stop-color="#b5b4bd"/>
+      <stop offset="0.648" stop-color="#c9c8d0"/>
+      <stop offset="0.6697" stop-color="#d9d9e0"/>
+      <stop offset="0.6964" stop-color="#e6e5ec"/>
+      <stop offset="0.734" stop-color="#ededf5"/>
+      <stop offset="0.8382" stop-color="#efeff8"/>
+      <stop offset="0.8436" stop-color="#ececf4"/>
+      <stop offset="0.948" stop-color="#c0c0c7"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-10" x1="561.365" y1="855.253" x2="1056.562" y2="31.447" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0154" stop-color="#e6e6ed"/>
+      <stop offset="0.1081" stop-color="#bbbac2"/>
+      <stop offset="0.1909" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6012" stop-color="#ebebf2"/>
+      <stop offset="0.7014" stop-color="#d0d0d6"/>
+      <stop offset="0.8017" stop-color="#bebec5"/>
+      <stop offset="0.9014" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-11" x1="1207.536" y1="397.041" x2="1331.998" y2="604.101" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-12" x1="1130.787" y1="715.91" x2="1400.006" y2="268.051" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-13" x1="1428.392" y1="472.483" x2="1534.239" y2="648.568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-14" x1="1402.931" y1="668.661" x2="1560.716" y2="406.168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-15" x1="938.884" y1="323.1" x2="1087.389" y2="570.148" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-16" x1="863.511" y1="675.661" x2="1151.103" y2="197.221" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-17" x1="1447.374" y1="557.297" x2="1506.559" y2="655.751" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-18" x1="1439.505" y1="684.15" x2="1537.786" y2="520.651" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efeff8"/>
+      <stop offset="0.0165" stop-color="#e6e5ec"/>
+      <stop offset="0.1087" stop-color="#bbb9c2"/>
+      <stop offset="0.1911" stop-color="#9f9ea8"/>
+      <stop offset="0.2599" stop-color="#908f9a"/>
+      <stop offset="0.3068" stop-color="#8a8a95"/>
+      <stop offset="0.3216" stop-color="#9f9ea8"/>
+      <stop offset="0.3408" stop-color="#b5b4bd"/>
+      <stop offset="0.3628" stop-color="#c9c8d0"/>
+      <stop offset="0.3885" stop-color="#d9d9e0"/>
+      <stop offset="0.4203" stop-color="#e6e5ec"/>
+      <stop offset="0.465" stop-color="#ededf5"/>
+      <stop offset="0.5888" stop-color="#efeff8"/>
+      <stop offset="0.6021" stop-color="#ebeaf1"/>
+      <stop offset="0.7017" stop-color="#d0cfd6"/>
+      <stop offset="0.8016" stop-color="#bebec5"/>
+      <stop offset="0.9012" stop-color="#b4b4bb"/>
+      <stop offset="1" stop-color="#b1b1b8"/>
+    </linearGradient>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="Asset_1" data-name="Asset 1">
+    <g>
+      <g>
+        <path d="M253.168 829.771 L157.86 692.155 C151.264 682.602 141.938 675.095 127.835 675.095 C113.277 675.095 104.179 683.057 97.582 692.155 L0 829.771 L55.046 829.771 L127.152 728.095 L170.143 790.192 L104.634 790.192 L76.428 829.771 Z" class="cls-1"/>
+        <path d="M399.2 763.352 C399.2 784.961 385.779 792.694 346.883 792.694 C307.532 792.694 293.656 784.961 293.656 763.352 L293.656 677.598 L246.571 677.598 L246.571 763.352 C246.571 811.119 277.734 832.273 346.883 832.273 C415.35 832.273 446.057 810.892 446.057 763.352 L446.057 677.598 L399.2 677.598 Z" class="cls-2"/>
+        <path d="M581.853 829.771 L581.853 717.176 L629.848 717.176 L660.783 677.598 L490.64 677.598 L459.705 717.176 L534.996 717.176 L534.996 829.771 Z" class="cls-3"/>
+        <path d="M758.593 675.095 C683.075 675.095 647.59 700.344 647.59 753.571 C647.59 807.025 683.302 832.273 758.593 832.273 C834.111 832.273 870.05 806.797 870.05 753.571 C870.05 700.344 834.111 675.095 758.593 675.095 Z M758.593 714.674 C809.772 714.674 822.965 722.635 822.965 753.571 C822.965 784.506 809.545 792.694 758.593 792.694 C708.096 792.694 694.448 784.506 694.448 753.571 C694.448 722.863 707.868 714.674 758.593 714.674 Z" class="cls-4"/>
+        <path d="M1057.026 829.771 L1087.051 790.192 L980.598 790.192 C952.392 790.192 935.788 776.09 935.788 752.206 C935.788 729.232 951.255 717.176 980.598 717.176 L1057.026 717.176 L1087.051 677.598 L980.598 677.598 C926.916 677.598 888.93 708.533 888.93 752.206 C888.93 796.561 928.054 829.771 980.598 829.771 Z" class="cls-5"/>
+        <path d="M1329.073 829.771 L1233.766 692.155 C1227.169 682.602 1217.843 675.095 1203.74 675.095 C1189.183 675.095 1180.084 683.057 1173.488 692.155 L1075.905 829.771 L1130.952 829.771 L1203.058 728.095 L1246.049 790.192 L1180.539 790.192 L1152.333 829.771 Z" class="cls-5"/>
+        <path d="M1551.761 733.099 C1551.761 698.297 1522.873 677.598 1475.105 677.598 L1376.386 677.598 L1344.996 717.176 L1479.654 717.176 C1496.714 717.176 1504.675 722.635 1504.675 734.919 C1504.675 746.292 1497.169 751.296 1479.882 751.296 L1344.996 751.296 L1344.996 829.771 L1391.853 829.771 L1391.853 789.282 L1460.775 789.282 L1498.989 829.771 L1561.087 829.771 L1515.139 782.913 C1538.34 774.042 1551.761 756.755 1551.761 733.099 Z" class="cls-5"/>
+        <path d="M1625.231 717.176 L1723.951 717.176 L1754.431 677.598 L1578.146 677.598 L1578.146 829.771 L1724.633 829.771 L1754.659 790.192 L1625.231 790.192 L1625.231 770.403 L1718.264 770.403 L1745.56 736.738 L1625.231 736.738 Z" class="cls-5"/>
+      </g>
+      <g>
+        <path d="M1127.392 142.361 L1149.9 87.291 L1073.932 41.595 L1149.9 87.291 Z" class="cls-6"/>
+        <path d="M484.232 432.943 C484.795 431.771 485.92 430.599 487.608 429.427 C491.547 427.084 494.923 424.155 498.862 421.811 C528.122 230.825 687.364 84.362 878.682 84.362 C1042.988 84.362 1183.099 192.159 1238.238 343.308 L1245.554 344.479 C1251.743 345.065 1257.372 346.237 1263.561 346.823 C1260.746 337.449 1257.372 328.661 1253.43 319.874 L1251.743 315.773 L1255.118 313.429 L1297.319 280.622 L1257.932 209.734 L1209.541 231.41 L1205.607 233.168 L1203.352 229.653 C1180.284 198.017 1153.835 170.482 1123.45 146.463 L1120.076 144.119 L1121.763 140.018 L1142.584 89.635 L1074.5 48.625 L1042.988 92.564 L1040.734 96.079 L1036.799 94.322 C1002.474 79.09 965.333 69.13 927.633 63.858 L923.692 63.272 L923.132 59.171 L916.943 4.687 L838.168 4.687 L831.979 59.171 L831.412 63.272 L827.477 63.858 C789.777 68.544 752.637 79.09 718.311 94.322 L714.376 96.079 L712.122 92.564 L680.612 48.625 L612.526 89.635 L633.346 140.018 L635.034 144.119 L631.658 146.463 C601.272 170.482 574.825 198.017 551.755 229.653 L549.504 233.168 L545.566 231.41 L497.174 209.734 L457.785 280.622 L499.988 313.429 L503.364 315.773 L501.676 319.874 C487.046 355.61 477.48 393.691 472.416 432.943 C472.978 432.943 473.541 432.943 474.104 432.943 C478.605 432.943 481.418 432.943 484.232 432.943 Z" class="cls-7"/>
+        <path d="M878.682 84.362 C687.364 84.362 528.122 230.825 498.862 421.812 C500.55 420.64 502.801 419.468 505.052 417.711 C536 231.41 691.303 89.635 879.242 89.635 C1040.734 89.635 1178.03 194.502 1233.177 342.137 L1238.805 342.722 C1183.099 192.159 1042.988 84.362 878.682 84.362 Z" class="cls-8"/>
+        <path d="M878.682 84.362 C687.364 84.362 528.122 230.825 498.862 421.812 C500.55 420.64 502.801 419.468 505.052 417.711 C536 231.41 691.303 89.635 879.242 89.635 C1040.734 89.635 1178.03 194.502 1233.177 342.137 L1238.805 342.722 C1183.099 192.159 1042.988 84.362 878.682 84.362 Z" class="cls-9"/>
+        <path d="M1304.636 281.793 L1260.746 202.704 L1208.414 226.138 C1185.346 194.502 1158.336 165.795 1127.392 141.776 L1149.9 87.291 L1073.932 41.595 L1039.607 89.635 C1004.721 74.403 967.588 63.858 929.32 59.171 L922.571 0 L834.786 0 L828.037 59.171 C789.21 63.858 752.077 74.403 717.751 89.635 L683.425 41.595 L607.462 87.291 L629.969 141.776 C599.584 165.795 572.012 193.916 548.941 226.138 L496.611 202.704 L452.721 281.793 L498.862 317.53 C484.232 353.853 474.104 391.933 469.602 432.357 C471.29 432.357 472.978 432.357 474.666 432.357 C479.168 393.105 489.296 355.025 503.927 319.288 L505.614 315.187 L502.238 312.844 L460.036 280.036 L499.425 209.149 L547.816 230.825 L551.755 232.582 L554.006 229.067 C577.076 197.431 603.523 169.897 633.908 145.877 L637.285 143.533 L635.597 139.432 L614.214 89.635 L682.3 48.625 L713.809 92.564 L716.064 96.08 L719.998 94.322 C754.324 79.09 791.464 69.13 829.164 63.858 L833.099 63.272 L833.666 59.171 L839.855 4.687 L918.63 4.687 L924.819 59.171 L925.386 63.272 L929.32 63.858 C967.021 68.544 1004.161 79.09 1038.486 94.322 L1042.421 96.08 L1044.675 92.564 L1076.187 48.625 L1144.271 89.635 L1123.45 140.018 L1121.763 144.119 L1125.138 146.463 C1155.522 170.482 1181.971 198.017 1205.04 229.653 L1207.294 233.168 L1211.229 231.41 L1259.619 209.734 L1299.014 280.622 L1256.812 313.429 L1253.43 315.773 L1255.118 319.874 C1258.499 328.661 1261.874 338.035 1265.248 346.823 C1266.935 346.823 1269.19 347.409 1270.877 347.409 C1267.502 337.449 1264.121 327.49 1260.186 317.53 Z" class="cls-10"/>
+        <path d="M1304.636 281.793 L1260.746 202.704 L1208.414 226.138 C1185.346 194.502 1158.336 165.795 1127.392 141.776 L1149.9 87.291 L1073.932 41.595 L1039.607 89.635 C1004.721 74.403 967.588 63.858 929.32 59.171 L922.571 0 L834.786 0 L828.037 59.171 C789.21 63.858 752.077 74.403 717.751 89.635 L683.425 41.595 L607.462 87.291 L629.969 141.776 C599.584 165.795 572.012 193.916 548.941 226.138 L496.611 202.704 L452.721 281.793 L498.862 317.53 C484.232 353.853 474.104 391.933 469.602 432.357 C471.29 432.357 472.978 432.357 474.666 432.357 C479.168 393.105 489.296 355.025 503.927 319.288 L505.614 315.187 L502.238 312.844 L460.036 280.036 L499.425 209.149 L547.816 230.825 L551.755 232.582 L554.006 229.067 C577.076 197.431 603.523 169.897 633.908 145.877 L637.285 143.533 L635.597 139.432 L614.214 89.635 L682.3 48.625 L713.809 92.564 L716.064 96.08 L719.998 94.322 C754.324 79.09 791.464 69.13 829.164 63.858 L833.099 63.272 L833.666 59.171 L839.855 4.687 L918.63 4.687 L924.819 59.171 L925.386 63.272 L929.32 63.858 C967.021 68.544 1004.161 79.09 1038.486 94.322 L1042.421 96.08 L1044.675 92.564 L1076.187 48.625 L1144.271 89.635 L1123.45 140.018 L1121.763 144.119 L1125.138 146.463 C1155.522 170.482 1181.971 198.017 1205.04 229.653 L1207.294 233.168 L1211.229 231.41 L1259.619 209.734 L1299.014 280.622 L1256.812 313.429 L1253.43 315.773 L1255.118 319.874 C1258.499 328.661 1261.874 338.035 1265.248 346.823 C1266.935 346.823 1269.19 347.409 1270.877 347.409 C1267.502 337.449 1264.121 327.49 1260.186 317.53 Z" class="cls-11"/>
+        <path d="M878.682 121.857 C715.497 121.857 578.202 239.027 539.939 396.62 C547.816 392.519 555.695 387.833 564.135 383.731 C605.774 244.299 730.689 142.948 878.115 142.948 C1007.535 142.948 1119.509 220.865 1172.968 333.934 L1196.604 337.45 C1143.144 210.32 1020.48 121.857 878.682 121.857 Z" class="cls-5"/>
+        <path d="M878.682 145.29 C733.503 145.29 609.713 244.885 567.511 381.974 C568.636 381.388 569.762 380.802 570.887 380.216 C613.651 245.471 735.19 147.634 878.682 147.634 C1004.721 147.634 1113.887 223.209 1167.906 332.762 L1170.714 333.348 C1117.262 222.037 1006.408 145.29 878.682 145.29 Z" class="cls-5"/>
+        <path d="M878.682 121.857 C1020.48 121.857 1143.144 210.32 1197.724 337.45 L1200.538 338.035 C1145.958 209.149 1022.167 119.514 878.682 119.514 C713.249 119.514 574.825 238.441 537.125 398.964 C538.251 398.378 538.813 397.792 539.939 397.206 C578.202 239.027 715.497 121.857 878.682 121.857 Z" class="cls-5"/>
+        <path d="M0.879 639.161 C20.011 616.9 41.393 596.98 64.464 578.819 C86.971 560.658 111.73 544.254 137.051 529.608 C162.372 515.547 189.381 502.659 216.953 493.285 C230.458 488.013 245.088 484.498 259.155 480.982 C273.223 478.053 287.853 475.124 302.483 472.781 C359.877 464.579 418.397 464.579 475.792 467.508 C533.186 470.437 590.018 475.124 646.288 476.882 C759.386 482.154 871.926 474.538 985.594 463.407 C1098.695 452.276 1212.356 439.387 1325.456 424.155 C1214.61 452.276 1101.509 472.781 988.402 488.598 C931.575 496.8 874.741 503.245 817.347 507.345 C759.953 510.861 702.559 511.447 645.163 509.689 C587.768 507.345 530.373 502.073 474.104 498.558 C445.969 496.215 417.835 495.042 389.7 495.042 C361.565 495.042 333.431 496.215 305.859 498.558 C291.791 499.729 278.287 502.073 264.782 504.416 C251.278 507.345 237.211 510.275 224.269 514.376 C197.259 521.406 170.813 531.952 145.491 544.254 C119.607 555.971 94.849 570.617 71.216 586.435 C45.332 602.253 22.262 619.829 0.879 639.161 Z" class="cls-5"/>
+        <path d="M817.907 525.507 C891.62 519.062 965.333 511.447 1038.486 501.487 C1075.06 496.8 1111.633 491.528 1147.646 485.084 C1184.219 479.225 1220.232 471.608 1255.685 463.992 L1309.704 451.104 L1336.714 444.66 C1345.717 442.316 1355.281 441.145 1364.284 439.387 C1400.857 432.356 1437.997 427.67 1475.697 425.327 L1503.834 423.569 L1531.964 423.569 C1550.538 423.569 1569.104 424.741 1588.238 426.498 C1625.371 430.014 1662.511 435.872 1697.397 449.932 C1660.824 443.488 1624.251 442.316 1587.671 442.902 C1551.098 443.488 1514.525 445.832 1477.945 449.932 C1441.938 454.619 1405.359 459.306 1369.345 466.922 C1333.333 473.952 1297.887 482.154 1261.313 490.355 C1188.16 505.588 1114.447 514.962 1040.174 520.82 C966.46 525.507 892.187 527.85 817.907 525.507 Z" class="cls-12"/>
+        <path d="M1179.717 531.952 C1229.802 519.063 1279.88 506.76 1329.958 495.629 C1354.72 489.771 1380.036 483.911 1405.926 479.225 C1431.241 474.538 1457.131 470.437 1483.013 467.508 C1534.779 462.235 1587.671 460.477 1640.003 471.609 C1665.886 476.882 1691.768 486.255 1714.276 502.659 C1736.785 518.476 1753.104 543.668 1756.478 570.617 C1746.915 545.426 1728.908 525.507 1706.96 514.376 C1685.019 502.659 1660.824 496.8 1636.062 493.285 C1611.306 490.356 1585.984 489.184 1561.228 490.356 C1535.906 490.942 1510.583 492.7 1485.261 495.629 C1434.622 500.901 1384.538 509.689 1333.333 517.891 C1282.694 524.336 1231.489 530.194 1179.717 531.952 Z" class="cls-13"/>
+        <path d="M506.74 458.72 C541.627 434.114 579.327 414.195 618.153 396.619 C656.978 379.63 697.49 365.57 738.572 355.61 C779.647 345.065 822.409 339.207 865.177 337.449 C886.558 336.863 907.939 336.863 929.32 339.207 C950.701 340.964 970.962 343.307 992.343 345.651 C1033.985 350.338 1075.62 356.196 1117.262 361.469 L1241.62 379.63 C1324.329 391.347 1407.613 398.377 1491.449 404.822 C1407.613 410.095 1323.209 408.922 1239.365 401.306 C1155.522 394.277 1072.245 381.974 989.529 373.185 C968.708 370.843 947.894 368.499 927.073 366.156 C906.812 363.812 885.991 363.812 865.738 363.812 C824.663 364.398 783.581 369.085 743.073 376.701 C661.48 391.933 581.578 420.053 506.74 458.72 Z" class="cls-14"/>
+        <path d="M108.916 583.506 C125.234 569.446 144.929 560.072 164.06 552.456 C183.755 544.84 204.574 538.981 224.831 534.881 C266.47 526.093 308.672 522.578 350.874 521.992 C393.076 521.992 435.278 524.336 476.355 527.85 L600.709 536.638 C642.349 539.567 683.988 541.911 725.067 544.254 C766.702 546.012 808.344 547.77 849.418 548.941 C932.695 550.699 1015.411 547.183 1098.695 540.739 C1017.106 557.728 933.262 567.102 849.418 569.446 C765.582 571.789 681.737 568.86 598.459 564.173 C556.82 561.83 515.181 558.315 473.541 554.799 C431.902 551.284 390.825 547.183 349.748 546.012 C308.672 544.84 267.033 546.012 226.519 550.699 C206.262 553.628 185.443 556.557 165.748 561.83 C147.179 566.517 126.922 572.375 108.916 583.506 Z" class="cls-5"/>
+        <path d="M233.271 635.061 C242.837 611.627 261.406 591.708 283.913 578.233 C305.859 564.759 331.743 558.315 357.626 557.728 C383.51 557.728 408.831 564.173 431.339 577.062 C453.284 589.951 472.416 609.283 482.544 632.717 C465.663 613.97 445.969 600.496 424.587 591.122 C403.204 582.335 380.697 577.648 357.626 577.648 C334.556 577.648 312.048 582.335 290.666 591.708 C269.283 601.667 249.589 616.314 233.271 635.061 Z" class="cls-5"/>
+        <path d="M1331.085 616.313 C1341.776 587.021 1362.597 560.658 1388.479 542.496 C1414.362 524.336 1446.44 514.376 1477.945 514.376 C1509.456 514.376 1541.534 523.749 1567.977 541.325 C1594.427 558.901 1615.248 584.677 1626.498 613.97 C1607.365 589.95 1584.856 570.617 1558.974 557.728 C1533.651 544.84 1506.081 537.81 1477.945 538.396 C1450.375 538.396 1422.238 545.426 1397.482 558.901 C1372.16 572.375 1349.652 591.708 1331.085 616.313 Z" class="cls-15"/>
+      </g>
+    </g>
+  </g>
+</svg>

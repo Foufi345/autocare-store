@@ -53,7 +53,7 @@ const handleLogout = async () => {
         <!-- Logo Area -->
         <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-secondary-800">
           <RouterLink to="/admin" class="flex items-center space-x-2 rtl:space-x-reverse">
-            <span class="text-xl font-heading font-bold text-gray-900 dark:text-gray-100">Yacine Admin</span>
+            <span class="text-xl font-heading font-bold text-gray-900 dark:text-gray-100">Auto Care Admin</span>
           </RouterLink>
         </div>
 

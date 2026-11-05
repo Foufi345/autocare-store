@@ -6,7 +6,7 @@ export function useJsonLd() {
     return {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Yacine Lubrifiants",
+      "name": "Auto Care",
       "url": baseUrl,
       "logo": settings.logo || `${baseUrl}/logo.png`,
       "sameAs": [
@@ -22,8 +22,8 @@ export function useJsonLd() {
     
     // Extract geo coordinates from Google Maps embed URL
     // Format usually contains !2d<longitude>!3d<latitude> or similar
-    let latitude = "36.5322886032777"
-    let longitude = "2.98780076916304" // Fallback coordinates (Bouinan)
+    let latitude = "51.525069609295635"
+    let longitude = "-0.05442278841468648" // Fallback coordinates (Autocare MOT, Tyres & Service Centre)
     
     if (settings.mapLocation?.embed_url) {
       const match2d = settings.mapLocation.embed_url.match(/!2d(-?[\d.]+)/)
@@ -56,7 +56,7 @@ export function useJsonLd() {
     return {
       "@context": "https://schema.org",
       "@type": "AutomotiveBusiness",
-      "name": "Yacine Lubrifiants",
+      "name": "Auto Care",
       "image": settings.heroBanner || settings.logo,
       "@id": baseUrl,
       "url": baseUrl,
@@ -113,7 +113,7 @@ export function useJsonLd() {
       "description": service.description?.[locale] || service.description?.en || service.description,
       "provider": {
         "@type": "AutomotiveBusiness",
-        "name": "Yacine Lubrifiants"
+        "name": "Auto Care"
       },
       "offers": {
         "@type": "Offer",

@@ -16,7 +16,7 @@ export default {
                         '800': 'var(--duration-800)',
                   },
                   colors: {
-                        // Yacine Lubrifiants brand colors
+                        // Auto Care brand colors
                         primary: {
                               DEFAULT: '#FFB800',
                               50: '#FFF8E6',

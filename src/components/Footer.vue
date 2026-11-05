@@ -27,8 +27,8 @@ const { trackGoogleReviewClick } = useAnalytics()
         <!-- Brand -->
         <div class="lg:col-span-1">
           <RouterLink :to="{ name: 'home', params: { locale } }" class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
-            <img v-if="optimizedLogo" :src="optimizedLogo" alt="Yacine Lubrifiants" class="h-10 w-auto" loading="lazy" />
-            <img v-else src="@/assets/logo-yacine.svg" alt="Yacine Lubrifiants" class="h-10 w-auto" loading="lazy" />
+            <img v-if="optimizedLogo" :src="optimizedLogo" alt="Auto Care" class="h-10 w-auto" loading="lazy" />
+            <img v-else src="@/assets/logo-auto-care.svg" alt="Auto Care" class="h-10 w-auto" loading="lazy" />
           </RouterLink>
           <p class="text-gray-600 dark:text-gray-400 mb-6">
             {{ t('footer.description') }}
@@ -142,7 +142,7 @@ const { trackGoogleReviewClick } = useAnalytics()
       <div class="border-t border-gray-200 dark:border-secondary-800 mt-12 pt-8">
         <div class="flex flex-col md:flex-row justify-between items-center">
           <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 md:mb-0">
-            © {{ new Date().getFullYear() }} Yacine Lubrifiants. {{ t('footer.rights') }}
+            © {{ new Date().getFullYear() }} Auto Care. {{ t('footer.rights') }}
           </p>
           <div class="flex space-x-6 rtl:space-x-reverse text-sm">
             <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-300">{{ t('footer.privacy') }}</a>
@@ -150,7 +150,7 @@ const { trackGoogleReviewClick } = useAnalytics()
           </div>
         </div>
         <div class="text-center mt-4">
-          <a href="https://miss-yahiaoui-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="signature-link">By Miss Yahiaoui</a>
+          <a href="https://missyahiaoui.online/en" target="_blank" rel="noopener noreferrer" class="signature-link">By Miss Yahiaoui</a>
         </div>
       </div>
     </div>

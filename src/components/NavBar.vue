@@ -84,8 +84,8 @@ const changeLanguage = async (lang) => {
       <div class="flex items-center justify-between">
         <!-- Logo -->
         <RouterLink to="/" class="flex items-center space-x-3 rtl:space-x-reverse group">
-          <img v-if="optimizedLogo" :src="optimizedLogo" alt="Yacine Lubrifiants" class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
-          <img v-else src="@/assets/logo-yacine.svg" alt="Yacine Lubrifiants" class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
+          <img v-if="optimizedLogo" :src="optimizedLogo" alt="Auto Care" class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
+          <img v-else src="@/assets/logo-auto-care.svg" alt="Auto Care" class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
         </RouterLink>
 
         <!-- Desktop Navigation -->
